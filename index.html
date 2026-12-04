@@ -8,6 +8,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Jost:wght@300;400;500;600;700&family=Pinyon+Script&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="hero-first.jpg">
+<script src="config.js"></script>
 <style>
 /* VOICE: cinematic, confident, editorial — a stage-lit personal brand.
    IDEA: a film's title sequence, then a printed portfolio (the Canva reference's page sequence).
@@ -394,9 +395,16 @@ footer a{text-decoration:none}
       <div class="two"><label>Brand / business<input id="fBrand" name="brand"></label>
         <label>I'm interested in<select id="fSvc" name="service"><option>Social media management</option><option>Strategy &amp; content planning</option><option>Content creation &amp; short-form video</option><option>AI video production</option><option>Systems add-on</option><option>Not sure yet</option></select></label></div>
       <label>Message<textarea id="fMsg" name="message" placeholder="Goals, platforms, timeline…"></textarea></label>
-      <div><button class="btn" type="submit">Let's build your brand</button></div>
+      <label style="position:absolute;left:-9999px" aria-hidden="true">Website<input id="fHp" name="website" tabindex="-1" autocomplete="off"></label>
+      <div><button class="btn" id="fBtn" type="submit">Let's build your brand</button></div>
       <p class="note" id="fErr" role="alert" style="margin:0"></p>
     </form>
+    <div class="sent" id="thanks" aria-live="polite">
+      <span style="font:500 11px var(--sans);letter-spacing:.3em;text-transform:uppercase;color:var(--gold)">Message received</span>
+      <p style="font:400 clamp(24px,2.4vw,32px)/1.3 var(--serif);margin:14px 0 10px">Thank you — I'll reply within one to two business days.</p>
+      <p class="note" style="margin:0 0 18px">Want to talk sooner? Pick a time that suits you.</p>
+      <a class="btn" href="#contact" data-cal>Schedule a Call</a>
+    </div>
     <div class="sent" id="sent" aria-live="polite">
       <span style="font:500 11px var(--sans);letter-spacing:.3em;text-transform:uppercase;color:var(--gold)">Your message to Disney</span>
       <pre id="sentTxt"></pre>
@@ -476,7 +484,7 @@ const PKGS=[
  {t:'Premium',f:'For brands that want it all handled',l:['Full management of up to 2 platforms','Audit, optimisation and competitor analysis','28 posts a month plus stories','4 short-form or AI videos a month','Campaign planning','Scheduling and daily engagement','One workflow automation set up','Monthly analytics report and strategy call']}
 ];
 const PRICE='Rate on request';
-const CALENDLY=''; /* paste your Calendly link, e.g. 'https://calendly.com/your-link' */
+const CFG=window.DM_CONFIG||{},CALENDLY=CFG.BOOKING||'';
 /* ====================================== */
 
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -608,14 +616,22 @@ addEventListener('scroll',()=>{if(!r2)r2=requestAnimationFrame(onS)},{passive:tr
 
 /* inquiry */
 const EMAIL='disneyaganmontano@gmail.com';
-$('form').addEventListener('submit',e=>{e.preventDefault();
+$('form').addEventListener('submit',async e=>{e.preventDefault();
   const n=$('fName').value.trim(),em=$('fEmail').value.trim();
   if(!n||!/^\S+@\S+\.\S+$/.test(em)){$('fErr').textContent='Please add your name and a valid email.';return}
   $('fErr').textContent='';
-  const body=`Hi! I'm ${n}${$('fBrand').value.trim()?' from '+$('fBrand').value.trim():''}.\n\nInterested in: ${$('fSvc').value}\n\n${$('fMsg').value.trim()}\n\nReply to: ${em}`;
-  $('sentTxt').textContent=body;$('mailLink').href=`mailto:${EMAIL}?subject=${encodeURIComponent('Inquiry — '+$('fSvc').value)}&body=${encodeURIComponent(body)}`;
-  $('form').style.display='none';$('sent').style.display='block';
-  $('copyBtn').onclick=()=>navigator.clipboard.writeText(body).then(()=>$('copyBtn').textContent='Copied').catch(()=>$('copyBtn').textContent='Select & copy above');
+  const data={action:'inquiry',name:n,email:em,brand:$('fBrand').value.trim(),service:$('fSvc').value,message:$('fMsg').value.trim(),website:$('fHp').value,page:location.href};
+  const body=`Hi! I'm ${n}${data.brand?' from '+data.brand:''}.\n\nInterested in: ${data.service}\n\n${data.message}\n\nReply to: ${em}`;
+  const fallback=()=>{$('sentTxt').textContent=body;$('mailLink').href=`mailto:${EMAIL}?subject=${encodeURIComponent('Inquiry — '+data.service)}&body=${encodeURIComponent(body)}`;
+    $('form').style.display='none';$('sent').style.display='block';
+    $('copyBtn').onclick=()=>navigator.clipboard.writeText(body).then(()=>$('copyBtn').textContent='Copied').catch(()=>$('copyBtn').textContent='Select & copy above')};
+  if(!CFG.API){fallback();return}
+  const btn=$('fBtn');btn.disabled=true;btn.textContent='Sending…';
+  try{const r=await fetch(CFG.API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(data)});const j=await r.json();
+    if(!j.ok)throw new Error(j.error||'failed');
+    $('form').style.display='none';$('thanks').style.display='block';
+    if(CALENDLY)$('thanks').querySelectorAll('[data-cal]').forEach(a=>{a.href=CALENDLY;a.target='_blank';a.rel='noopener'});
+  }catch(err){btn.disabled=false;btn.textContent="Let's build your brand";fallback()}
 });
 }
 </script>
