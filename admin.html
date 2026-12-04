@@ -245,15 +245,15 @@ textarea{width:100%;min-height:110px;resize:vertical}
 <script>
 const $=id=>document.getElementById(id);
 const CFG=window.DM_CONFIG||{};
-const TZ='Asia/Manila';
+const TZ='America/New_York';
 const DEMO=!CFG.API||new URLSearchParams(location.search).has('demo');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const store={get(k){try{return sessionStorage.getItem(k)}catch(e){return null}},set(k,v){try{sessionStorage.setItem(k,v)}catch(e){}},del(k){try{sessionStorage.removeItem(k)}catch(e){}}};
 let KEY=store.get('dm_key')||'';
 let S={leads:[],events:[],statuses:['New','Contacted','Call booked','Proposal sent','Won','Lost'],sort:{k:'received',d:-1},month:null};
 
-/* date helpers (always Manila time) */
-const fmt=(d,o)=>new Intl.DateTimeFormat('en-PH',{timeZone:TZ,...o}).format(new Date(d));
+/* date helpers (always Eastern time) */
+const fmt=(d,o)=>new Intl.DateTimeFormat('en-US',{timeZone:TZ,...o}).format(new Date(d));
 const ymd=d=>new Intl.DateTimeFormat('en-CA',{timeZone:TZ,year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(d));
 const timeS=d=>fmt(d,{hour:'numeric',minute:'2-digit'});
 const dateL=d=>fmt(d,{weekday:'long',month:'long',day:'numeric',year:'numeric'});
@@ -383,7 +383,7 @@ function openEvent(id){
   const e=S.events.find(x=>x.id===id);if(!e)return;const past=new Date(e.end)<new Date();
   const lead=S.leads.find(l=>e.guests.some(g=>g.email&&g.email.toLowerCase()===String(l.email).toLowerCase()));
   openDrawer((past?'Past call':'Booked call')+' · '+dateL(e.start),e.guests[0]?.name||e.guests[0]?.email||e.title,`
-    <dl><dt>When</dt><dd>${e.allDay?'All day':timeS(e.start)+' – '+timeS(e.end)} <span class="sub">(Manila time)</span></dd>
+    <dl><dt>When</dt><dd>${e.allDay?'All day':timeS(e.start)+' – '+timeS(e.end)} <span class="sub">(Eastern time, ET)</span></dd>
     <dt>Event</dt><dd>${esc(e.title)}</dd>
     <dt>Guest${e.guests.length>1?'s':''}</dt><dd>${e.guests.map(g=>`${esc(g.name||'')} <a href="mailto:${esc(g.email)}">${esc(g.email)}</a>`).join('<br>')}</dd></dl>
     ${e.meet?`<div class="meet"><code>${esc(e.meet)}</code><a class="btn" href="${esc(e.meet)}" target="_blank" rel="noopener">Join Google Meet</a><button class="btn ghost" id="cpMeet">Copy</button></div>`:'<p class="sub">This booking has no Google Meet link.</p>'}
