@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Disney Montano · Social Media Manager</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Jost:wght@300;400;500;600;700&family=Pinyon+Script&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="hero-first.jpg">
+<style>
+/* VOICE: cinematic, confident, editorial — a stage-lit personal brand.
+   IDEA: a film's title sequence, then a printed portfolio (the Canva reference's page sequence).
+   PICTURE: her walk to the sofa, scrubbed by scroll; then her crossed-arms portrait, art-directed.
+   COLOUR+TYPE: stage black, her burgundy, warm wall cream, reference tan + gold CTAs; Pinyon Script over spaced Jost caps (the reference's pairing), Cormorant for statements.
+   LAYOUT: pinned hero, then the reference's order: About, Skills+Tools, Visual Work, Strategy Samples, Case Studies, Testimonials, Packages, Collaborate. */
+:root{color-scheme:dark;--night:#120e0d;--night2:#1b1513;--wine:#6b1a26;--wine2:#541420;--cream:#efe8df;--sand:#d8c9b5;--tan:#a88a66;--gold:#b48c5a;--ink:#1d1715;--mute:#8e8178;
+--script:'Pinyon Script',cursive;--serif:'Cormorant Garamond',Georgia,serif;--sans:'Jost',system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--night);color:var(--cream);font:300 17px/1.65 var(--sans);overflow-x:clip}
+img,video{display:block;max-width:100%}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,20px)}
+.band{padding:clamp(72px,10vw,140px) 0}
+.ttl{display:flex;flex-direction:column;gap:6px;line-height:1;margin:0 0 clamp(36px,5vw,64px)}
+.ttl .s{font:400 clamp(60px,8.6vw,118px)/1.2 var(--script);display:block;order:2;padding:0 .2em .08em 0;letter-spacing:.01em}
+.ttl .c{font:500 clamp(12px,1.1vw,14px)/1.2 var(--sans);letter-spacing:.34em;text-transform:uppercase;order:1;position:static!important;transform:none!important;font-size:clamp(12px,1.1vw,14px)!important;opacity:.85}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.6em;min-height:48px;padding:0 26px;background:var(--gold);color:#1a1310;font:500 12px/1 var(--sans);letter-spacing:.28em;text-transform:uppercase;text-decoration:none;border:0;cursor:pointer;transition:background .3s,color .3s}
+.btn:hover{background:var(--cream)}
+.btn.ghost{background:transparent;color:var(--cream);box-shadow:inset 0 0 0 1px rgba(239,232,223,.45)}
+.btn.ghost:hover{background:var(--cream);color:var(--ink)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.note{font-size:13px;color:var(--mute);letter-spacing:.02em}
+.rv{opacity:0;transform:translateY(24px);transition:opacity 1s ease,transform 1s ease}.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<style>
+.nav{position:fixed;inset:0 0 auto;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px max(4vw,20px);transition:background .4s,padding .4s}
+.nav.solid{padding-block:12px}.nav::before{content:"";position:absolute;inset:0;z-index:-1;background:rgba(18,14,13,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);opacity:0;transition:opacity .4s}.nav.solid::before{opacity:1}
+.brand{font:700 15px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;text-decoration:none;white-space:nowrap}
+.links{display:flex;gap:clamp(14px,2.2vw,30px);align-items:center}
+.links a{font:400 12px/1 var(--sans);letter-spacing:.24em;text-transform:uppercase;text-decoration:none;opacity:.8;padding:8px 0}
+.links a:hover{opacity:1}
+.links .btn{opacity:1;padding:0 18px;min-height:40px}
+.menu{display:none;background:none;border:0;color:var(--cream);font:400 12px var(--sans);letter-spacing:.24em;text-transform:uppercase;min-height:44px;padding:0 4px;cursor:pointer}
+@media(max-width:980px){.menu{display:block}.links{position:fixed;inset:64px 0 auto;flex-direction:column;align-items:flex-start;gap:4px;padding:16px max(5vw,20px) 28px;background:rgba(18,14,13,.97);transform:translateY(-12px);opacity:0;visibility:hidden;transition:transform .4s,opacity .4s,visibility 0s .4s}.links.open{transform:none;opacity:1;visibility:visible;transition:transform .4s,opacity .4s}.links a{font-size:14px;padding:12px 0}}
+</style>
+<nav class="nav" id="nav" aria-label="Main">
+  <a class="brand" href="#top">Disney Montano</a>
+  <button class="menu" id="menuBtn" aria-expanded="false" aria-controls="links">Menu</button>
+  <div class="links" id="links">
+    <a href="#about">About</a><a href="#skills">Skills</a><a href="#work">Work</a><a href="#strategy">Strategy</a><a href="#packages">Packages</a>
+    <a class="btn" href="#contact" data-cal>Let's talk</a>
+  </div>
+</nav>
+
+<style>
+#top{position:relative;height:calc(100svh + var(--scrub,900px));background:var(--night)}
+.stage{position:sticky;top:0;height:100svh;overflow:hidden;background:var(--night)}
+.stage img,.stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--px,50%) 50%}
+.stage video{opacity:0;transition:opacity .6s}.stage.ready video{opacity:1}
+.stage .alt{opacity:0}
+.vig{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(18,14,13,.55),transparent 22%,transparent 70%,rgba(18,14,13,.9));}
+.intro{position:absolute;left:max(6vw,22px);right:max(6vw,22px);top:clamp(96px,16vh,170px);max-width:720px;margin-left:24vw;opacity:calc(1 - var(--p,0)*7);transform:translateY(calc(var(--p,0)*-120px))}
+.intro .k{font:400 12px/1 var(--sans);letter-spacing:.42em;text-transform:uppercase;color:var(--gold)}
+.intro h1{font:400 clamp(40px,5.4vw,78px)/1.02 var(--serif);margin:.35em 0 0;text-wrap:balance}
+.intro h1{text-shadow:0 2px 30px rgba(0,0,0,.7);line-height:1.15}.intro h1 em{font:400 1.25em/1 var(--script);color:#e2c49c;white-space:nowrap}
+.hint{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:10px;font:400 11px var(--sans);letter-spacing:.38em;text-transform:uppercase;opacity:calc(.85 - var(--p,0)*5)}
+.hint i{width:1px;height:44px;background:linear-gradient(var(--cream),transparent);animation:drip 2.2s ease-in-out infinite;transform-origin:top}
+@keyframes drip{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+.outro{position:absolute;inset:0;pointer-events:none;opacity:clamp(0,calc((var(--p,0) - .78)*6),1)}
+.outro>div{position:absolute;top:clamp(96px,15vh,150px);width:min(25vw,340px);text-shadow:0 2px 24px rgba(0,0,0,.6);transform:translateY(calc((1 - clamp(0,(var(--p,0) - .78)*6,1))*30px))}
+.o-l{left:max(5vw,22px)}.o-r{right:max(5vw,22px)}
+.o-l .k{font:400 12px/1.6 var(--sans);letter-spacing:.38em;text-transform:uppercase;color:var(--gold)}
+.o-l h2{font:400 clamp(28px,2.7vw,44px)/1.05 var(--serif);margin:.3em 0 0}
+.o-l h2 span{display:block;font:400 1.3em/1.25 var(--script);color:#e2c49c;margin-bottom:.1em}
+.o-r{text-align:right}.o-r p{font:italic 500 clamp(20px,1.6vw,26px)/1.35 var(--serif);margin:0}
+.o-r .row{display:flex;flex-direction:column;align-items:flex-end;gap:10px;pointer-events:auto}
+.load{position:absolute;right:max(4vw,20px);bottom:26px;font:400 11px var(--sans);letter-spacing:.3em;text-transform:uppercase;color:var(--mute);transition:opacity .5s}
+.stage.ready .load{opacity:0}
+@media(max-aspect-ratio:1/1),(max-width:760px){
+ .stage img,.stage video{top:25svh;bottom:auto;height:52svh;-webkit-mask-image:linear-gradient(transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(transparent,#000 14%,#000 86%,transparent)}
+ .intro{margin-left:0;top:84px;text-align:center}
+ .outro>div{width:auto;left:22px;right:22px;text-align:center}
+ .o-l{top:76px}.o-l h2{font-size:30px}.o-r{top:auto!important;bottom:28px}
+ .o-r p{font-size:19px}
+ .vig{display:none}.hint{bottom:18px}
+}
+
+.rm #top{height:100svh}
+</style>
+<header id="top">
+  <div class="stage" id="stage">
+    <img id="poster" src="hero-first.jpg" alt="" fetchpriority="high">
+    <img class="alt" id="posterEnd" src="hero-last.jpg" alt="">
+    <video id="vid" muted playsinline preload="auto" disablepictureinpicture aria-label="I walk across a dark stage and sit down on a white armchair, arms crossed"></video>
+    <div class="vig"></div>
+    <div class="intro">
+      <div class="k">Personal brand · Portfolio</div>
+      <h1>Strategy, creativity &amp; <em>smart systems</em> for brands that want to be seen.</h1>
+    </div>
+    <div class="hint" aria-hidden="true">Scroll<i></i></div>
+    <div class="outro">
+      <div class="o-l"><h2><span>Social Media Manager</span>&amp; Marketing Strategist</h2></div>
+      <div class="o-r"><p>I combine strategy, creativity, and smart systems to help brands stand out, connect, and grow.</p></div>
+    </div>
+    <div class="load" id="load">Loading film</div>
+  </div>
+</header>
+
+<main>
+<style>
+#about{background:var(--sand);color:var(--ink)}
+.about{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(36px,6vw,96px);align-items:center}
+#about .ttl .s{color:var(--wine)}#about .ttl .c{left:-.1em;top:-.2em}
+.about h3{font:500 clamp(22px,2.2vw,28px)/1.2 var(--sans);letter-spacing:.3em;text-transform:uppercase;margin:0 0 22px}
+.about p{margin:0 0 18px;max-width:60ch}
+.lede{font:italic 400 clamp(22px,2vw,28px)/1.35 var(--serif)!important;color:var(--wine2)}
+.frame{position:relative;aspect-ratio:4/5;overflow:hidden;background:#222}
+.frame img{width:100%;height:118%;object-fit:cover;object-position:52% 10%;will-change:transform}
+.frame::after{content:"";position:absolute;inset:14px;border:1px solid rgba(239,232,223,.55);pointer-events:none}
+.pillars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:clamp(56px,8vw,100px);border-top:1px solid rgba(29,23,21,.25)}
+.pillars div{padding:28px 24px 8px 0}
+.pillars div+div{padding-left:24px;border-left:1px solid rgba(29,23,21,.25)}
+.pillars b{display:block;font:400 clamp(44px,4.6vw,60px)/1.25 var(--script);color:var(--wine);margin-bottom:4px}
+.pillars p{margin:0;font-size:16px}
+@media(max-width:820px){.about{grid-template-columns:1fr}.frame{max-width:460px}.pillars{grid-template-columns:1fr}.pillars div+div{padding-left:0;border-left:0;border-top:1px solid rgba(29,23,21,.25)}}
+</style>
+<section id="about" class="band">
+  <div class="wrap">
+    <div class="about">
+      <div class="rv">
+        <h2 class="ttl"><span class="c">About</span><span class="s">Me</span></h2>
+        <h3>Hi, I'm Disney.</h3>
+        <p class="lede">I don't just create posts or manage accounts. I build the strategy, make the content, run the platforms — and set up the systems that keep it all moving.</p>
+        <p>I'm a social media manager and marketing strategist who works on both sides of the job: the creative side that makes people stop scrolling, and the operational side that makes a brand show up consistently, week after week.</p>
+        <p>That means understanding your audience and positioning before a single post goes out, turning that into content pillars and a calendar, producing the graphics, captions and short-form video — and using AI tools and automation so scheduling, approvals, leads and reporting don't eat your week.</p>
+        <p>The result is a social presence that feels like your brand, connects with the right people, and supports real business goals.</p>
+        <a class="btn" href="#contact" style="margin-top:12px">Let's work together</a>
+      </div>
+      <div class="frame rv"><img data-par="0.12" src="about.jpg" alt="Disney Montano, arms crossed, smiling" loading="lazy"></div>
+    </div>
+    <div class="pillars rv">
+      <div><b>Strategy</b><p>Brands, audiences and positioning; marketing objectives, content direction and campaign planning.</p></div>
+      <div><b>Creativity</b><p>Content concepts, copy that sounds like you, creative direction, short-form video and AI video production.</p></div>
+      <div><b>Systems</b><p>AI tools and marketing automation that streamline scheduling, production, lead management and reporting.</p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+#skills{position:relative;clip-path:inset(0);background:var(--night)}
+.fixbg{position:fixed;inset:0;pointer-events:none}
+.fixbg img{position:absolute;right:-6vw;top:0;height:100%;width:min(82vw,1500px);object-fit:cover;object-position:56% 20%;filter:brightness(.8)}
+.fixbg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--night) 36%,rgba(18,14,13,.9) 50%,rgba(18,14,13,.15) 72%,rgba(18,14,13,.4))}
+#skills{text-shadow:0 1px 12px rgba(0,0,0,.85)}#skills .chips span{text-shadow:none;background:rgba(18,14,13,.88)}
+#skills .wrap{position:relative}
+#skills .ttl .c{right:-.4em;top:.1em}#skills .ttl .s{color:#d6b48a}
+.sk{max-width:600px;list-style:none;margin:0;padding:0;border-top:1px solid rgba(239,232,223,.2)}
+.sk li{display:flex;justify-content:space-between;gap:20px;padding:15px 0;border-bottom:1px solid rgba(239,232,223,.2);font:400 14px/1.4 var(--sans);letter-spacing:.24em;text-transform:uppercase}
+.sk li span{letter-spacing:.04em;text-transform:none;color:#b9aca2;font-size:14px;text-align:right}
+.tools{margin-top:clamp(80px,11vw,150px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,3vw,48px);max-width:1100px}
+.tools h4{font:400 12px/1.5 var(--sans);letter-spacing:.34em;text-transform:uppercase;color:var(--gold);margin:0 0 6px}
+.tools .why{font:italic 400 19px/1.35 var(--serif);margin:0 0 18px;color:#cfc4b8}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{display:inline-flex;align-items:center;gap:9px;padding:8px 14px 8px 8px;border:1px solid rgba(239,232,223,.22);background:rgba(18,14,13,.55);font-size:14px;white-space:nowrap;transition:border-color .3s,background .3s}
+.chips span:hover{border-color:var(--gold);background:rgba(107,26,38,.5)}
+.chips i{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font:500 10px/1 var(--sans);font-style:normal;background:var(--cream);color:var(--ink)}
+@media(max-width:900px){.tools{grid-template-columns:1fr}.fixbg img{width:100%;right:0;object-position:48% 20%;opacity:.35}.fixbg::after{background:linear-gradient(180deg,rgba(18,14,13,.75),rgba(18,14,13,.9))}}
+</style>
+<section id="skills" class="band">
+  <div class="fixbg" aria-hidden="true"><img src="stage-bg.jpg" alt="" loading="lazy"></div>
+  <div class="wrap">
+    <h2 class="ttl rv"><span class="c">Hard</span><span class="s">Skills</span></h2>
+    <ul class="sk rv" id="skillList"></ul>
+    <div class="ttl rv" style="margin-top:clamp(80px,11vw,140px);margin-bottom:0"><span class="c">Tools</span><span class="s" style="color:#e2c49c">I use</span></div>
+    <div class="tools" id="tools"></div>
+  </div>
+</section>
+
+<style>
+#work{background:var(--wine2)}
+#work .ttl .c{left:.2em;top:-.3em}#work .ttl .s{color:var(--sand)}
+.wintro{max-width:620px;margin:-20px 0 clamp(48px,6vw,80px);font:italic 400 clamp(20px,1.8vw,24px)/1.4 var(--serif);color:#eadfd3}
+.brandset{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,2.2fr);gap:clamp(24px,4vw,64px);padding:clamp(36px,5vw,56px) 0;border-top:1px solid rgba(239,232,223,.2)}
+.brandset h3{font:400 clamp(42px,4.2vw,62px)/1.25 var(--script);margin:0;color:var(--sand);padding-right:.15em}
+.iglinks{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:16px}.iglinks a{font:500 12px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;text-decoration:none;border-bottom:1px solid rgba(239,232,223,.5);padding:8px 0 6px}
+.shot{margin:0;display:flex;flex-direction:column;gap:10px}
+.shot .med{position:relative;background:#120e0d;aspect-ratio:var(--ar,4/5);overflow:hidden}
+.shot .med img,.shot .med video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block}
+.shot.v .med{--ar:9/16}
+.shot .play{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:rgba(18,14,13,.55);border:1px solid rgba(239,232,223,.7);display:grid;place-items:center;color:#fff;font-size:20px;text-decoration:none;backdrop-filter:blur(4px);transition:background .3s}.shot .play:hover{background:var(--wine)}
+.shot .ph{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:8px;padding:16px;text-align:center;border:1px dashed rgba(239,232,223,.3);color:#cdb9a6}
+.shot .ph b{font:400 clamp(30px,3vw,44px)/1.2 var(--script);color:var(--sand);opacity:.6;font-weight:400}
+.shot figcaption a{display:flex;justify-content:space-between;gap:8px;font:500 11px/1.3 var(--sans);letter-spacing:.22em;text-transform:uppercase;text-decoration:none;border-top:1px solid rgba(239,232,223,.25);padding-top:10px}
+.shot figcaption a:hover{color:var(--gold)}
+.posts{align-items:start}
+.wait{position:relative;font:italic 400 17px/1.3 var(--serif);color:#cdb9a6}
+.brandset .meta{font:400 12px/1.6 var(--sans);letter-spacing:.3em;text-transform:uppercase;color:#cdb9a6;margin-top:14px}
+.posts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1.4vw,18px)}
+.post{position:relative;aspect-ratio:4/5;display:flex;flex-direction:column;justify-content:space-between;padding:18px;text-decoration:none;background:var(--night2);overflow:hidden;transition:transform .5s}
+.post:hover{transform:translateY(-6px)}
+.post img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.post .tag,.post .go{position:relative;font:400 11px/1.3 var(--sans);letter-spacing:.28em;text-transform:uppercase}
+.post .mark{position:relative;font:400 clamp(34px,3.6vw,52px)/1.2 var(--script);opacity:.4;align-self:center}
+.post .go{display:flex;justify-content:space-between;border-top:1px solid rgba(239,232,223,.25);padding-top:12px}
+.post.has .mark{display:none}
+.post.t1{background:#2a2220}.post.t2{background:#3b2a26}.post.t3{background:#1f1a19}
+@media(max-width:820px){.brandset{grid-template-columns:1fr}}
+@media(max-width:520px){.shot figcaption a{letter-spacing:.12em;font-size:10px}.post{padding:12px}.post .mark{font-size:26px}.post .go span:first-child{display:none}.post .go{justify-content:flex-end}.post .tag{font-size:10px;letter-spacing:.18em}}
+</style>
+<section id="work" class="band">
+  <div class="wrap">
+    <h2 class="ttl rv"><span class="c">Visual</span><span class="s">Work</span></h2>
+    <p class="wintro rv">Content I've designed and produced myself, from concept and copy to visuals and video. Each piece is shown in full; open any one to see it live on Instagram, or press play to watch the videos there.</p>
+    <div id="brands"></div>
+  </div>
+</section>
+
+<style>
+#strategy{background:var(--cream);color:var(--ink)}
+#strategy .ttl .s{color:var(--wine)}#strategy .ttl .c{right:-1em;top:.05em}
+.sintro{max-width:640px;margin:-20px 0 clamp(40px,5vw,64px);font-size:18px}
+.smp{display:grid;grid-template-columns:1fr;gap:clamp(20px,2.4vw,32px);padding:clamp(40px,5vw,64px) 0;border-top:1px solid rgba(29,23,21,.18);align-items:start}
+.smp .txt{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:'k f' 'h f' 'p f';grid-template-rows:auto auto 1fr;column-gap:clamp(24px,4vw,64px);align-items:start}.smp .txt .k{grid-area:k}.smp .txt h3{grid-area:h}.smp .txt p{grid-area:p}.smp .txt .files{grid-area:f;align-self:end}
+.smp .k{font:500 12px var(--sans);letter-spacing:.3em;text-transform:uppercase;color:var(--tan)}
+.smp h3{font:700 clamp(30px,3vw,42px)/1.1 var(--serif);margin:10px 0 12px}
+.smp p{margin:0 0 18px;font-size:16.5px;max-width:52ch}
+.files{list-style:none;margin:0;padding:0;border-top:1px solid rgba(29,23,21,.15)}
+.files li{border-bottom:1px solid rgba(29,23,21,.15)}
+.files button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:46px;padding:10px 12px 10px 0;font:400 15px/1.35 var(--sans);text-align:left;color:inherit;background:none;border:0;cursor:pointer;transition:padding .3s,color .3s}
+.files button:hover{color:var(--wine)}
+.files button[aria-pressed=true]{color:var(--wine);font-weight:500;padding-left:12px;background:rgba(107,26,38,.07)}
+.files button i{font-style:normal;font-size:12px;color:var(--tan);white-space:nowrap}
+.viewer{background:#2a2321;padding:clamp(12px,1.6vw,20px);box-shadow:0 30px 60px -30px rgba(29,23,21,.6);position:relative}
+.vhead{display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--cream);font:400 13px var(--sans);letter-spacing:.06em;padding-bottom:10px}
+.vhead b{font-weight:500;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dscroll{aspect-ratio:16/9;height:auto;max-height:82vh;overflow-y:auto;background:#3a312e;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-content:start;gap:clamp(10px,1.4vw,18px);padding:clamp(10px,1.4vw,18px);scroll-behavior:smooth;overscroll-behavior:contain}
+.dscroll img{width:100%;height:auto;display:block;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.35)}
+.vbar{display:flex;align-items:center;justify-content:space-between;gap:10px;color:var(--cream);padding-top:12px;font:400 13px var(--sans);letter-spacing:.12em}
+.vbar .g{display:flex;gap:8px}
+.vbar button{min-width:44px;min-height:44px;padding:0 12px;background:none;border:1px solid rgba(239,232,223,.35);color:var(--cream);font:400 13px var(--sans);letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
+.vbar button:hover{border-color:var(--gold)}
+.lb{position:fixed;inset:0;z-index:100;background:rgba(10,8,7,.94);display:none;flex-direction:column}
+.lb.open{display:flex}
+.lb .vhead{padding:14px max(4vw,16px)}
+.lb .dscroll{flex:1;height:auto;background:transparent;align-items:safe center;overflow:auto;padding:0 max(4vw,12px) 40px}
+.lb .dscroll img{max-width:980px}.lb .dscroll .calwrap{width:min(1400px,100%);height:auto;overflow:visible;flex:none}
+.lb button{min-height:44px;padding:0 18px;background:var(--gold);border:0;color:#1a1310;font:500 12px var(--sans);letter-spacing:.24em;text-transform:uppercase;cursor:pointer}
+.lb .calintro{width:min(1400px,100%)}.lb .calwrap table{width:100%}
+.sheets{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+.sheets button{min-height:40px;padding:0 12px;background:none;border:0;border-bottom:1px solid transparent;color:#d9cdc1;font:400 13px var(--sans);cursor:pointer}
+.sheets button[aria-selected=true]{color:var(--cream);border-bottom-color:var(--gold)}
+.calintro{color:#d9cdc1;font-size:13px;margin:0 0 8px;line-height:1.5}
+.brandset h3 .nw{white-space:nowrap}
+.calwrap{background:#fff;color:var(--ink);overflow:auto;aspect-ratio:16/9;height:auto;max-height:82vh;overscroll-behavior:contain}
+.calwrap table{border-collapse:collapse;font-size:13px;line-height:1.5}
+.calwrap th{position:sticky;top:0;z-index:1;background:var(--wine);color:var(--cream);text-align:left;font:500 11px var(--sans);letter-spacing:.14em;text-transform:uppercase;padding:10px;white-space:nowrap}
+.calwrap td{padding:10px;border-bottom:1px solid #eee4d9;vertical-align:top;min-width:120px;max-width:360px;white-space:pre-line}
+.calwrap td.w{min-width:260px}
+.calwrap tr:nth-child(even) td{background:#fbf7f2}
+@media(max-width:860px){.smp .txt{grid-template-columns:1fr;grid-template-areas:'k' 'h' 'p' 'f'}}
+@media(max-width:600px){.dscroll{grid-template-columns:1fr;aspect-ratio:4/3}.calwrap{aspect-ratio:4/3}}
+.lb .dscroll{display:flex;flex-direction:column;aspect-ratio:auto;max-height:none}
+</style>
+<section id="strategy" class="band">
+  <div class="wrap">
+    <h2 class="ttl rv"><span class="c">Strategy</span><span class="s">Samples</span></h2>
+    <p class="sintro rv">The thinking behind the content. These are my real working documents, from auditing where an account stands to planning, publishing and reporting. Choose any document to read it in full, or open it full screen.</p>
+    <div class="docs" id="docs"></div>
+  </div>
+</section>
+
+<style>
+#cases{background:var(--night);border-top:1px solid rgba(239,232,223,.08)}
+#cases .ttl .s{color:#d6b48a}#cases .ttl .c{left:.1em;top:-.3em}
+.case{display:grid;grid-template-columns:1fr;gap:clamp(28px,4vw,48px);padding:clamp(40px,5vw,64px) 0;border-top:1px solid rgba(239,232,223,.15)}
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,2.4vw,32px)}
+.ba{align-items:start}.ba figure,.case .one{margin:0}.ba span{display:block;font:500 12px var(--sans);letter-spacing:.32em;text-transform:uppercase;color:var(--gold);margin-bottom:10px}
+.ba img,.case .one img{width:100%;height:auto;display:block;box-shadow:0 20px 40px -24px rgba(0,0,0,.8)}
+.case .one figcaption{font-size:13px;color:var(--mute);margin-top:10px}
+.case{align-items:start}
+.case h3{font:400 clamp(30px,3vw,42px)/1.1 var(--serif);margin:0 0 6px}
+.case .k{font:400 12px var(--sans);letter-spacing:.3em;text-transform:uppercase;color:var(--gold)}
+.case dl{margin:22px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:22px clamp(24px,4vw,56px)}.case dl>div{min-width:0}.case h3{max-width:24ch}
+.case dt{font:500 12px var(--sans);letter-spacing:.26em;text-transform:uppercase}
+.case dd{margin:2px 0 0;color:#c9bdb2;font-size:16px}
+@media(max-width:820px){.case{grid-template-columns:1fr}}
+</style>
+<section id="cases" class="band">
+  <div class="wrap">
+    <h2 class="ttl rv"><span class="c">Case</span><span class="s">Studies</span></h2>
+        <div id="caseList"></div>
+  </div>
+</section>
+
+<style>
+#kind{background:var(--tan);color:var(--ink);text-align:center}
+#kind .ttl{align-items:center}#kind .ttl .s{order:1}#kind .ttl .c{order:2}#kind .ttl .s{color:var(--wine2)}#kind .ttl .c{left:50%;transform:translateX(-30%);bottom:-.2em}
+.quotes{columns:3 300px;column-gap:20px;text-align:left}
+.q{break-inside:avoid;margin:0 0 20px;background:var(--cream);padding:14px 14px 22px;display:block}
+.q .fr{background:#fff;border:1px solid rgba(29,23,21,.12);display:flex;align-items:center;justify-content:center;padding:10px;min-height:120px}
+.q .fr img{display:block;max-width:100%;height:auto}
+.q blockquote{margin:18px 8px 0;font:italic 400 20px/1.4 var(--serif);color:var(--ink)}
+.q figcaption{margin:12px 8px 0;font:500 12px var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--wine2)}
+.q figcaption span{display:block;margin-top:4px;letter-spacing:.06em;text-transform:none;font-weight:400;color:#6b5f57;font-size:13px}
+.empty{max-width:560px;margin:0 auto;font:italic 400 clamp(22px,2vw,28px)/1.4 var(--serif)}
+@media(max-width:820px){.quotes{grid-template-columns:1fr}}
+</style>
+<section id="kind" class="band">
+  <div class="wrap">
+    <h2 class="ttl rv"><span class="s">Client</span><span class="c">Testimonials</span></h2>
+    <div id="quotes" class="rv"></div>
+  </div>
+</section>
+
+<style>
+#packages{background:var(--cream);color:var(--ink);padding-top:0}
+.pk-band{background:#5d2430;color:var(--cream);text-align:center;padding:clamp(56px,8vw,110px) 20px}
+.pk-band .ttl{margin:0}.pk-band .ttl{align-items:center}.pk-band .ttl .s{font-size:clamp(72px,11vw,150px)}.pk-band .ttl .c{left:46%;top:.35em;font-size:clamp(14px,1.8vw,24px)}
+.pkgs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:clamp(56px,7vw,96px)}
+.pkg{padding:8px clamp(20px,2.6vw,40px) 12px;display:flex;flex-direction:column}
+.pkg+.pkg{border-left:1px solid rgba(29,23,21,.2)}
+.pkg h3{font:400 clamp(18px,1.7vw,22px)/1.3 var(--sans);letter-spacing:.4em;text-transform:uppercase;margin:0;text-align:center}
+.pkg .pr{text-align:center;font:italic 400 22px var(--serif);color:var(--wine);margin:6px 0 4px}
+.pkg .fit{text-align:center;font-size:15px;color:#6b5f57;margin:0 0 20px}
+.pkg ul{margin:0 0 8px;padding:0;list-style:none;flex:1}
+.pkg li{padding:9px 0 9px 22px;border-bottom:1px solid rgba(29,23,21,.12);font-size:15.5px;position:relative}
+.pkg li::before{content:"";position:absolute;left:2px;top:19px;width:8px;height:1px;background:var(--wine)}
+.pkg.feat{background:var(--sand);padding-top:28px;margin-top:-20px}
+.pkg .btn{align-self:center}
+.addon{margin-top:clamp(48px,6vw,80px);display:flex;flex-wrap:wrap;gap:20px 48px;justify-content:space-between;align-items:center;padding:28px clamp(20px,3vw,40px);border:1px solid rgba(29,23,21,.2)}
+.addon h4{font:400 44px/1.25 var(--script);color:var(--wine);margin:0}
+.addon p{margin:6px 0 0;max-width:62ch;font-size:16px}
+@media(max-width:900px){.pkgs{grid-template-columns:1fr}.pkg+.pkg{border-left:0;border-top:1px solid rgba(29,23,21,.2);padding-top:32px;margin-top:24px}.pkg.feat{margin-top:24px}}
+</style>
+<section id="packages" class="band">
+  <div class="pk-band rv"><h2 class="ttl"><span class="c">Social media</span><span class="s">Packages</span></h2></div>
+  <div class="wrap">
+    <div class="pkgs" id="pkgs"></div>
+    <p class="note" style="text-align:center;margin-top:24px">Sample package contents and rates to be confirmed — edit to match your offer.</p>
+    <div class="addon rv">
+      <div><h4>Systems add-on</h4><p>Add a marketing workflow to any package: automated content approvals, scheduling pipelines, lead capture with CRM follow-ups, or a monthly reporting dashboard — built in Zapier, Make or n8n.</p></div>
+      <a class="btn" href="#contact" data-cal data-svc="Systems add-on">Ask about systems</a>
+    </div>
+  </div>
+</section>
+
+<style>
+#contact{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:#120e0d;min-height:100svh;isolation:isolate;text-shadow:0 1px 10px rgba(0,0,0,.6)}
+.cl{position:relative;padding:clamp(80px,9vw,130px) max(5vw,22px)}
+#contact .ttl .s{color:#d6b48a;margin-left:.1em}#contact .ttl .c{left:1.1em;top:-.35em;font-size:clamp(18px,2.2vw,30px)}
+.cl .lede2{font:italic 400 clamp(21px,1.9vw,26px)/1.4 var(--serif);margin:-16px 0 32px;max-width:30ch}
+.ci{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-bottom:40px}
+.ci span{display:block;font:500 11px var(--sans);letter-spacing:.32em;text-transform:uppercase;color:var(--gold);margin-bottom:6px}
+.ci a,.ci p{margin:0;font-size:16px;text-decoration:none;overflow-wrap:anywhere}
+form{display:grid;gap:14px;max-width:560px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+label{display:grid;gap:6px;font:400 11px var(--sans);letter-spacing:.28em;text-transform:uppercase;color:#cdbfb3}
+input,select,textarea{font:300 16px var(--sans);color:var(--cream);background:rgba(239,232,223,.05);border:0;border-bottom:1px solid rgba(239,232,223,.35);padding:12px 4px;min-height:46px;letter-spacing:0;text-transform:none;border-radius:0}
+select option{color:var(--gold);background:#1b1513}
+#contact select{color:var(--gold)}
+textarea{min-height:110px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:none;border-bottom-color:var(--gold);background:rgba(239,232,223,.08)}
+.sent{display:none;border:1px solid rgba(239,232,223,.25);padding:20px;max-width:560px}
+.sent pre{white-space:pre-wrap;font:300 14px/1.6 var(--sans);margin:12px 0;color:#ddd2c7}
+.cr{position:absolute;inset:0;z-index:-1;overflow:hidden}
+.cr::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#120e0d 0%,#120e0d 36%,rgba(18,14,13,.55) 46%,rgba(18,14,13,.1) 62%,rgba(18,14,13,.15) 100%),linear-gradient(0deg,rgba(18,14,13,.5),transparent 30%)}
+.cr img{position:absolute;top:0;bottom:0;right:0;left:auto;width:64%;height:100%;object-fit:cover;object-position:50% 30%}
+#contact input,#contact select,#contact textarea{background:rgba(18,14,13,.55)}
+.calink{text-decoration:underline!important;text-underline-offset:4px;text-decoration-thickness:1px}
+
+footer{background:var(--night);padding:28px max(5vw,20px);display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;font-size:13px;color:var(--mute)}
+footer a{text-decoration:none}
+@media(max-width:900px){#contact{grid-template-columns:1fr}.cr img{width:100%;object-position:60% 20%}.cr::after{background:rgba(18,14,13,.82)}}
+@media(max-width:520px){.two,.ci{grid-template-columns:1fr}}
+</style>
+<section id="contact">
+  <div class="cl">
+    <h2 class="ttl rv"><span class="c">Let's</span><span class="s">Collaborate</span></h2>
+    <p class="lede2 rv">Tell me about your brand and where you want it to go. I'll come back with honest thoughts on the next best move.</p>
+    <div class="ci rv">
+      <div><span>Email</span><a href="mailto:disneyaganmontano@gmail.com">disneyaganmontano@gmail.com</a></div>
+      <div><span>WhatsApp</span><a href="https://wa.me/639763670813" target="_blank" rel="noopener">+63 976 367 0813</a></div>
+      <div><span>Location</span><p>Manila, Philippines</p></div>
+      <div><span>Book a call</span><a class="calink" href="#contact" data-cal>Schedule a Call</a></div>
+    </div>
+    <form id="form" class="rv" novalidate>
+      <div class="two"><label>Name<input id="fName" name="name" autocomplete="name" required></label><label>Email<input id="fEmail" name="email" type="email" autocomplete="email" required></label></div>
+      <div class="two"><label>Brand / business<input id="fBrand" name="brand"></label>
+        <label>I'm interested in<select id="fSvc" name="service"><option>Social media management</option><option>Strategy &amp; content planning</option><option>Content creation &amp; short-form video</option><option>AI video production</option><option>Systems add-on</option><option>Not sure yet</option></select></label></div>
+      <label>Message<textarea id="fMsg" name="message" placeholder="Goals, platforms, timeline…"></textarea></label>
+      <div><button class="btn" type="submit">Let's build your brand</button></div>
+      <p class="note" id="fErr" role="alert" style="margin:0"></p>
+    </form>
+    <div class="sent" id="sent" aria-live="polite">
+      <span style="font:500 11px var(--sans);letter-spacing:.3em;text-transform:uppercase;color:var(--gold)">Your message to Disney</span>
+      <pre id="sentTxt"></pre>
+      <div style="display:flex;flex-wrap:wrap;gap:10px"><a class="btn" id="mailLink" href="#">Send email</a><button class="btn ghost" id="copyBtn" type="button">Copy message</button></div>
+      <p class="note" style="margin:12px 0 0">If your email app didn't open, copy the message and send it to disneyaganmontano@gmail.com.</p>
+    </div>
+  </div>
+  <div class="cr"><img src="desk.jpg" alt="Disney Montano working on a laptop at her desk" loading="lazy"></div>
+</section>
+</main>
+<footer><span>© <span id="yr"></span> Disney Montano · Social Media Manager &amp; Marketing Strategist</span><a href="#top">Back to top ↑</a></footer>
+
+<script>
+{
+/* ======= EDIT YOUR CONTENT HERE ======= */
+const SKILLS=[
+ ['Social media management','Accounts, publishing, community'],
+ ['Social media strategy','Goals, positioning, growth plans'],
+ ['Audience research','Who they are, what they need'],
+ ['Content pillars & calendars','Planned, balanced, consistent'],
+ ['Social media copywriting','Captions, hooks, CTAs'],
+ ['Creative direction','Concepts and visual identity'],
+ ['Short-form video editing','Reels, TikToks, Shorts'],
+ ['AI video production','AI-generated ads and content'],
+ ['Campaign planning','Launches and promotions'],
+ ['Performance monitoring','Analytics and reporting'],
+ ['Marketing automation','Workflows, CRM, lead follow-up']
+];
+const TOOLS=[
+ {t:'Social media & marketing',w:'Where the work is planned, published and measured.',x:['Meta Business Suite','Metricool','HubSpot','GoHighLevel','ActiveCampaign']},
+ {t:'AI & content creation',w:'Where ideas become copy, visuals and video.',x:['ChatGPT','Claude','Gemini','Google Flow','Higgsfield','HeyGen','ElevenLabs','CapCut','Adobe Premiere Pro','Photoshop','Figma']},
+ {t:'Automation & workflow',w:'What keeps it consistent behind the scenes.',x:['Zapier','Make','n8n','Airtable','Webhooks','Google Workspace']}
+];
+/* WORK: to show a piece, save its file into assets/work/ and set src:'assets/work/your-file.jpg' (or .mp4) */
+const IG='https://www.instagram.com/p/';
+const CLIENTS=[
+ {n:'Realty',m:'Real estate content',items:[{u:IG+'DexJ-P1mS88/?img_index=1',src:'work-realty-1.jpg'},{u:IG+'DdUhemlmdkQ/?img_index=1',src:'work-realty-2.jpg'},{u:IG+'DgBXPBVH2zL/?img_index=1',src:'work-realty-3.jpg'}]},
+ {n:'Restaurant',m:'Food & hospitality',items:[{u:IG+'DcylEIQFsTj/',src:'work-restaurant-1.jpg'},{u:IG+'De9LjrdFXl4/',src:'work-restaurant-2.jpg'},{u:IG+'DgdDGkdideV/?img_index=2',src:'work-restaurant-3.jpg'}]},
+ {n:'Christian Journals',m:'Faith-based brand',items:[{u:IG+'De1xN7jkWzB/?img_index=7',src:'work-christian-1.jpg'},{u:IG+'DePGwNJkWfu/?img_index=8',src:'work-christian-2.jpg'},{u:IG+'Df-AyFqlMSE/?img_index=6',src:'work-christian-3.jpg'}]},
+ {n:'Ascarma',m:'Consulting brand',items:[{u:IG+'DfDhQvgDaOB/',src:'work-ascarma-1.jpg'},{u:IG+'DgEEVgIR5Rb/',src:'work-ascarma-2.jpg'},{u:IG+'DgOWr7NH1VO/?img_index=6',src:'work-ascarma-3.jpg'}]},
+ {n:'Xrayai',m:'Website audit tool',items:[{u:IG+'Dbm0lVhDbNU/',src:'work-xrayai-1.jpg'},{u:IG+'Db2cMzviQfn/',src:'work-xrayai-2.jpg'},{u:IG+'DeF6HAdn2ap/?img_index=1',src:'work-xrayai-3.jpg'}]},
+ {n:'Short-form reels',m:'Editing · captions · pacing',v:1,items:[{u:IG+'Df2NPOnI4Be/',src:'work-reel-1.jpg'},{u:IG+'Deo9PYEjA8-/',src:'work-reel-2.jpg'},{u:IG+'DfE-eWqAle4/',src:'work-reel-3.jpg'}]},
+ {n:'AI videos',m:'AI-produced video',v:1,items:[{u:IG+'DeQre9rCDGT/',src:'work-ai-1.jpg'},{u:IG+'DgMWK8Eizw0/',src:'work-ai-2.jpg'},{u:IG+'Dfn2pkWDcae/',src:'work-ai-3.jpg'}]}
+];
+const DOCS=[{"k": "Assess", "t": "Social Media Account Audit", "d": "Instagram profile audits for two brands: an overall grade, profile and bio review, content and engagement analysis, and the biggest opportunities to fix first.", "files": [{"n": "Instagram Profile Grader · Ascarma", "p": ["docs-audit_ascarma-1.jpg", "docs-audit_ascarma-2.jpg", "docs-audit_ascarma-3.jpg", "docs-audit_ascarma-4.jpg", "docs-audit_ascarma-5.jpg", "docs-audit_ascarma-6.jpg", "docs-audit_ascarma-7.jpg"]}, {"n": "Instagram Profile Grader · Xrayai", "p": ["docs-audit_xrayai-1.jpg", "docs-audit_xrayai-2.jpg", "docs-audit_xrayai-3.jpg", "docs-audit_xrayai-4.jpg", "docs-audit_xrayai-5.jpg", "docs-audit_xrayai-6.jpg", "docs-audit_xrayai-7.jpg"]}]}, {"k": "Plan", "t": "Growth Strategy & Plan", "d": "Instagram growth action plans built from the audits: the core diagnosis, recommended positioning, the fixes in priority order, content hooks and a 30-day action plan.", "files": [{"n": "Ascarma · Instagram Growth Action Plan", "p": ["docs-plan_ascarma-1.jpg", "docs-plan_ascarma-2.jpg", "docs-plan_ascarma-3.jpg", "docs-plan_ascarma-4.jpg", "docs-plan_ascarma-5.jpg", "docs-plan_ascarma-6.jpg"]}, {"n": "Xrayai · Instagram Growth Action Plan", "p": ["docs-plan_xrayai-1.jpg", "docs-plan_xrayai-2.jpg", "docs-plan_xrayai-3.jpg", "docs-plan_xrayai-4.jpg", "docs-plan_xrayai-5.jpg"]}]}, {"k": "Publish", "t": "Social Media Calendar", "d": "Five complete content calendars for LinkedIn, Facebook, Instagram and X. Each book holds the day-by-day calendar with hooks, captions, CTAs and hashtags, plus its content pillars and hashtag bank.", "cal": 1}, {"k": "Measure", "t": "Social Media Analytics Report", "d": "Weekly performance reports across LinkedIn, Facebook, Instagram and Threads: an executive summary, platform-by-platform charts and what the numbers mean for the following week.", "files": [{"n": "Weekly report · Jul 1–7, 2026", "p": ["docs-an_jul1-01.jpg", "docs-an_jul1-02.jpg", "docs-an_jul1-03.jpg", "docs-an_jul1-04.jpg", "docs-an_jul1-05.jpg", "docs-an_jul1-06.jpg", "docs-an_jul1-07.jpg", "docs-an_jul1-08.jpg", "docs-an_jul1-09.jpg", "docs-an_jul1-10.jpg", "docs-an_jul1-11.jpg"]}, {"n": "Weekly report · Jul 8–14, 2026", "p": ["docs-an_jul8-01.jpg", "docs-an_jul8-02.jpg", "docs-an_jul8-03.jpg", "docs-an_jul8-04.jpg", "docs-an_jul8-05.jpg", "docs-an_jul8-06.jpg", "docs-an_jul8-07.jpg", "docs-an_jul8-08.jpg", "docs-an_jul8-09.jpg", "docs-an_jul8-10.jpg", "docs-an_jul8-11.jpg"]}, {"n": "Xrayai · Jul 15–22, 2026", "p": ["docs-an_xray_jul15-01.jpg", "docs-an_xray_jul15-02.jpg", "docs-an_xray_jul15-03.jpg", "docs-an_xray_jul15-04.jpg", "docs-an_xray_jul15-05.jpg", "docs-an_xray_jul15-06.jpg", "docs-an_xray_jul15-07.jpg", "docs-an_xray_jul15-08.jpg", "docs-an_xray_jul15-09.jpg", "docs-an_xray_jul15-10.jpg", "docs-an_xray_jul15-11.jpg", "docs-an_xray_jul15-12.jpg"]}, {"n": "Xrayai · Jul 23–29, 2026", "p": ["docs-an_xray_jul23-1.jpg", "docs-an_xray_jul23-2.jpg", "docs-an_xray_jul23-3.jpg", "docs-an_xray_jul23-4.jpg", "docs-an_xray_jul23-5.jpg", "docs-an_xray_jul23-6.jpg", "docs-an_xray_jul23-7.jpg", "docs-an_xray_jul23-8.jpg"]}, {"n": "Xrayai · Jul 30 – Aug 5, 2026", "p": ["docs-an_xray_jul30-1.jpg", "docs-an_xray_jul30-2.jpg", "docs-an_xray_jul30-3.jpg", "docs-an_xray_jul30-4.jpg", "docs-an_xray_jul30-5.jpg", "docs-an_xray_jul30-6.jpg", "docs-an_xray_jul30-7.jpg", "docs-an_xray_jul30-8.jpg"]}]}];
+const CASES=[
+ {k:'Social media management · Instagram',t:'Ascarma: from scattered posts to a feed with direction',
+  media:{type:'ba',before:'work-case1-before.jpg',after:'work-case1-after.jpg'},
+  rows:[['The challenge','Content was being posted without a clear direction. Colours, layouts and messages changed from post to post, so the feed looked disjointed and hard on the eye, and it did not say who Ascarma is or what it does.'],
+   ['What I did','Audited the account, set the content pillars, defined one visual system (dark base, purple accent, consistent logo placement and typography) and planned the feed with a content calendar, so every post, carousel and reel works on its own and as part of the grid.'],
+   ['The outcome','A cohesive, recognisable feed that is no longer an eyesore, with a clear brand look across every format, and an increase in organic followers.']]},
+ {k:'Marketing system · n8n automation',t:'AI Facebook Messenger lead response',
+  media:{type:'one',src:'work-messenger-workflow.jpg',cap:'The n8n workflow behind the system'},
+  rows:[['The challenge','Inbound Facebook Messenger leads could sit unanswered for hours, while qualified conversations had to be entered into the CRM and team channels manually.'],
+   ['Issues solved','Slow first response to inbound leads · Manual CRM and team logging · Inconsistent lead qualification and follow-up'],
+   ['The solution','An AI agent responds from a knowledge base, scores leads as cold, warm or hot, logs the conversation, creates the CRM contact, alerts the team, and runs booking, reminder and no-show follow-up workflows.'],
+   ['Workflow','Messenger → AI reply → Lead scoring → Google Sheets → GoHighLevel → Slack → Booking/reminders → No-show follow-up'],
+   ['Tools & platforms','n8n · Facebook Messenger · Google Sheets · GoHighLevel · Slack · Gmail · AI knowledge base'],
+   ['Impact','Every inbound lead receives an immediate, on-brand response and a complete CRM record without manual triage.']]}
+];
+const QUOTES=[ /* names shortened for client confidentiality */
+ {img:'t11',q:'I LOVE! Send to her',n:'Hallie S.',ctx:'S**** & Co · on an Advent season content series'},
+ {img:'t9',q:'Disney has quickly become a valuable extension of my team. She is organized, proactive, and has helped bring structure to projects that would otherwise take significant time and attention from me.',n:'Client',ctx:'Team shoutout'},
+ {img:'t6',q:'I really really appreciate you',n:'Hallie S.',ctx:'S**** & Co'},
+ {img:'t5',q:'Great suggestion. Please pass onto the dev team. I appreciate you being proactive on all this stuff! Don\'t be shy, keep it up!',n:'S.',ctx:'A****** · on website copy suggestions'},
+ {img:'t7',q:'Ur calendar invite for the carousel helped me sooo much to stay on task. I like that',n:'Hallie S.',ctx:'S**** & Co · on content scheduling'},
+ {img:'t1',q:'perfect! love it',n:'M. A.',ctx:'On X***** social media graphics'},
+ {img:'t8',q:'What you are doing has freed up so much more of my time to create and communicate. Dream team!',n:'Client',ctx:'Team shoutout'},
+ {img:'t10',q:'I loveee ittt',n:'H.',ctx:'S**** & Co · on a one-month posting plan'},
+ {img:'t2',q:'Love your work!',n:'Client',ctx:''},
+ {img:'t3',q:'thanks Disney. Great job.',n:'S.',ctx:''},
+ {img:'t4',q:'great work!',n:'Client',ctx:''}
+];
+const PKGS=[
+ {t:'Starter',f:'For brands getting consistent',l:['1 platform','12 posts a month with captions and hashtags','Content strategy and pillars','Monthly content calendar','Scheduling and publishing','Monthly analytics report']},
+ {t:'Standard',f:'For brands ready to grow',feat:1,l:['Full management of 1 platform','Account audit and profile optimisation','Competitor analysis','20 posts a month plus stories','Feed planning and content pillars','2 short-form videos a month','Scheduling and daily engagement','Monthly analytics report with insights']},
+ {t:'Premium',f:'For brands that want it all handled',l:['Full management of up to 2 platforms','Audit, optimisation and competitor analysis','28 posts a month plus stories','4 short-form or AI videos a month','Campaign planning','Scheduling and daily engagement','One workflow automation set up','Monthly analytics report and strategy call']}
+];
+const PRICE='Rate on request';
+const CALENDLY=''; /* paste your Calendly link, e.g. 'https://calendly.com/your-link' */
+/* ====================================== */
+
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+const ini=n=>n.replace(/[^A-Za-z0-9 ]/g,'').split(' ').map(w=>w[0]).join('').slice(0,2);
+$('skillList').innerHTML=SKILLS.map(([a,b])=>`<li>${esc(a)}<span>${esc(b)}</span></li>`).join('');
+$('tools').innerHTML=TOOLS.map(g=>`<div class="rv"><h4>${esc(g.t)}</h4><p class="why">${esc(g.w)}</p><div class="chips">${g.x.map(x=>`<span><i>${esc(ini(x))}</i>${esc(x)}</span>`).join('')}</div></div>`).join('');
+const media=(c,it,i)=>{const lbl=`${c.n} · ${c.v?'video':'post'} ${i+1}`;
+  const inner=it.src?(/\.(mp4|webm)$/i.test(it.src)?`<video src="${esc(it.src)}" controls muted playsinline preload="metadata" aria-label="${esc(lbl)}"></video>`:`<img src="${esc(it.src)}" alt="${esc(lbl)}" loading="lazy">`)
+   :`<div class="ph"><b>${esc(c.n)}</b><span class="note" style="color:#cdb9a6">${c.v?'Video':'Visual'} coming soon</span></div>`;
+  return `<figure class="shot${c.v?' v':''}"><div class="med">${inner}${c.v&&it.src?`<a class="play" href="${esc(it.u)}" target="_blank" rel="noopener" aria-label="Play ${esc(lbl)} on Instagram">▶</a>`:''}</div><figcaption><a href="${esc(it.u)}" target="_blank" rel="noopener"><span>${c.v?'Watch':'View'} on Instagram</span><span>↗</span></a></figcaption></figure>`};
+$('brands').innerHTML=CLIENTS.map(c=>`<div class="brandset rv"><div><h3>${esc(c.n).replace('Short-form','<span class="nw">Short-form</span>')}</h3><div class="meta">${esc(c.m)} · made by me</div></div><div class="posts">${c.items.map((it,i)=>media(c,it,i)).join('')}</div></div>`).join('');
+/* show every piece at its true shape, never cropped */
+document.querySelectorAll('.shot img').forEach(im=>{const set=()=>{if(im.naturalWidth)im.parentElement.style.setProperty('--ar',im.naturalWidth+'/'+im.naturalHeight)};im.complete?set():im.addEventListener('load',set)});
+document.querySelectorAll('.shot video').forEach(v=>v.addEventListener('loadedmetadata',()=>{if(v.videoWidth)v.parentElement.style.setProperty('--ar',v.videoWidth+'/'+v.videoHeight)}));
+let BOOKS=null;
+const fileList=(d,di)=>d.cal?`<ul class="files" id="books${di}"><li><span class="note">Loading calendars…</span></li></ul>`:`<ul class="files">${d.files.map((f,j)=>`<li><button type="button" data-doc="${di}" data-f="${j}" aria-pressed="${j===0}"><span>${esc(f.n)}</span><i>${f.p.length} pages</i></button></li>`).join('')}</ul>`;
+$('docs').innerHTML=DOCS.map((d,i)=>`<article class="smp rv"><div class="txt"><span class="k">${esc(d.k)}</span><h3>${esc(d.t)}</h3><p>${esc(d.d)}</p>${fileList(d,i)}</div><div class="viewer" id="vw${i}"></div></article>`).join('')+`<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Document viewer"><div class="vhead"><b id="lbT"></b><button type="button" id="lbX">Close</button></div><div class="dscroll" id="lbB"></div></div>`;
+function showDoc(di,fi){
+  const f=DOCS[di].files[fi],v=$('vw'+di);
+  v.innerHTML=`<div class="vhead"><b>${esc(f.n)}</b><span class="pc">1 / ${f.p.length}</span></div><div class="dscroll" tabindex="0" aria-label="${esc(f.n)}, all pages">${f.p.map((p,k)=>`<img src="${esc(p)}" alt="${esc(f.n)}, page ${k+1}" loading="${k<2?'eager':'lazy'}" width="935" height="1210">`).join('')}</div><div class="vbar"><div class="g"><button type="button" data-k="-1" aria-label="Previous page">←</button><button type="button" data-k="1" aria-label="Next page">→</button></div><button type="button" data-x>Full screen</button></div>`;
+  const sc=v.querySelector('.dscroll'),pc=v.querySelector('.pc'),imgs=[...sc.querySelectorAll('img')];
+  const cur=()=>{let k=0;imgs.forEach((im,j)=>{if(im.offsetTop-sc.offsetTop<=sc.scrollTop+sc.clientHeight*.35)k=j});return k};
+  sc.addEventListener('scroll',()=>{pc.textContent=`${cur()+1} / ${imgs.length}`},{passive:true});
+  let tgt=null,tm=0;v.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{const cols=imgs[1]&&imgs[1].offsetTop===imgs[0].offsetTop?2:1;const k=Math.max(0,Math.min(imgs.length-1,(tgt??cur())+(+b.dataset.k)*cols));tgt=k;clearTimeout(tm);tm=setTimeout(()=>tgt=null,900);sc.scrollTop=imgs[k].offsetTop-sc.offsetTop-10;pc.textContent=`${k+1} / ${imgs.length}`});
+  v.querySelector('[data-x]').onclick=()=>openLB(f.n,f.p.map((p,k)=>`<img src="${esc(p)}" alt="${esc(f.n)}, page ${k+1}" loading="lazy">`).join(''));
+  v.closest('.smp').querySelectorAll('[data-f]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.f===fi));
+}
+const lb=$('lb');let lbFrom=null;
+function openLB(t,html){lbFrom=document.activeElement;$('lbT').textContent=t;$('lbB').innerHTML=html;$('lbB').scrollTop=0;lb.classList.add('open');document.body.style.overflow='hidden';$('lbX').focus()}
+function closeLB(){lb.classList.remove('open');document.body.style.overflow='';$('lbB').innerHTML='';lbFrom&&lbFrom.focus()}
+$('lbX').onclick=closeLB;addEventListener('keydown',e=>{if(e.key==='Escape'&&lb.classList.contains('open'))closeLB()});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-doc]');if(b)showDoc(+b.dataset.doc,+b.dataset.f)});
+DOCS.forEach((d,i)=>{if(!d.cal)showDoc(i,0)});
+/* calendars: every book, every sheet, every row */
+const ci=DOCS.findIndex(d=>d.cal);
+const wide=h=>/hook|caption|copy|cta|hashtag|notes|description|goal|angle|comment|title|strategy/i.test(h);
+const sheetTable=sh=>`${sh.intro.length?`<p class="calintro">${sh.intro.map(esc).join('<br>')}</p>`:''}<div class="calwrap" tabindex="0"><table><thead><tr>${sh.head.map(h=>`<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${sh.rows.map(r=>`<tr>${r.map((c,j)=>`<td${wide(sh.head[j]||'')?' class="w"':''}>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+function showBook(bi,si=0){
+  const bk=BOOKS[bi],v=$('vw'+ci);
+  v.innerHTML=`<div class="vhead"><b>Book ${bi+1} · ${esc(bk.label)}</b><span>${bk.sheets[si].rows.length} rows</span></div><div class="sheets" role="tablist">${bk.sheets.map((sh,j)=>`<button type="button" role="tab" aria-selected="${j===si}" data-s="${j}">${esc(sh.name)}</button>`).join('')}</div><div class="cbody">${sheetTable(bk.sheets[si])}</div><div class="vbar"><span>Scroll sideways for every column</span><button type="button" data-x>Full screen</button></div>`;
+  v.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>showBook(bi,+b.dataset.s));
+  v.querySelector('[data-x]').onclick=()=>openLB(`Book ${bi+1} · ${bk.label} · ${bk.sheets[si].name}`,sheetTable(bk.sheets[si]));
+  $('books'+ci).querySelectorAll('[data-b]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.b===bi));
+}
+fetch('calendars.json').then(r=>r.json()).then(j=>{BOOKS=j;
+  $('books'+ci).innerHTML=BOOKS.map((b,i)=>`<li><button type="button" data-b="${i}" aria-pressed="${i===0}"><span>Book ${i+1} · ${esc(b.label)}</span><i>${b.sheets.length} sheets</i></button></li>`).join('');
+  $('books'+ci).addEventListener('click',e=>{const b=e.target.closest('[data-b]');if(b)showBook(+b.dataset.b)});
+  showBook(0);
+}).catch(()=>{$('books'+ci).innerHTML='<li><span class="note">The calendars could not load. Please refresh.</span></li>'});
+$('caseList').innerHTML=CASES.map(c=>{const m=c.media;const vis=m.type==='ba'?`<div class="ba"><figure><span>Before</span><img src="${esc(m.before)}" alt="${esc(c.t)}, feed before" loading="lazy"></figure><figure><span>After</span><img src="${esc(m.after)}" alt="${esc(c.t)}, feed after" loading="lazy"></figure></div>`:`<figure class="one"><img src="${esc(m.src)}" alt="${esc(m.cap)}" loading="lazy"><figcaption>${esc(m.cap)}</figcaption></figure>`;return `<article class="case rv">${vis}<div><span class="k">${esc(c.k)}</span><h3>${esc(c.t)}</h3><dl>${c.rows.map(r=>`<div><dt>${esc(r[0])}</dt><dd>${esc(r[1])}</dd></div>`).join('')}</dl></div></article>`}).join('');
+$('quotes').innerHTML=QUOTES.length?`<div class="quotes">${QUOTES.map(q=>`<figure class="q"><div class="fr"><img src="kind-${esc(q.img)}.jpg" alt="Screenshot of feedback from ${esc(q.n)}" loading="lazy"></div><blockquote>“${esc(q.q)}”</blockquote><figcaption>${esc(q.n)}${q.ctx?`<span>${esc(q.ctx)}</span>`:''}</figcaption></figure>`).join('')}</div>`:`<p class="empty">Client words will live here soon. In the meantime, the work speaks first.</p><a class="btn" href="#work" style="margin-top:28px">Explore my work</a>`;
+$('pkgs').innerHTML=PKGS.map(p=>`<div class="pkg rv${p.feat?' feat':''}"><h3>${esc(p.t)} package</h3><div class="pr">${esc(PRICE)}</div><p class="fit">${esc(p.f)}</p><ul>${p.l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('');
+$('yr').textContent=new Date().getFullYear();
+if(CALENDLY)document.querySelectorAll('[data-cal]').forEach(a=>{a.href=CALENDLY;a.target='_blank';a.rel='noopener'});
+
+/* nav */
+const nav=$('nav'),links=$('links'),mb=$('menuBtn');
+mb.addEventListener('click',()=>{const o=links.classList.toggle('open');mb.setAttribute('aria-expanded',o);mb.textContent=o?'Close':'Menu'});
+links.addEventListener('click',e=>{if(e.target.closest('a')){links.classList.remove('open');mb.setAttribute('aria-expanded','false');mb.textContent='Menu'}});
+document.addEventListener('click',e=>{const a=e.target.closest('[data-svc]');if(a){const s=$('fSvc');[...s.options].forEach((o,i)=>{if(o.text===a.dataset.svc)s.selectedIndex=i})}});
+
+/* reveals */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+
+/* ===== hero scroll-scrub ===== */
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const top=$('top'),stage=$('stage'),vid=$('vid'),poster=$('poster'),posterEnd=$('posterEnd'),load=$('load');
+const touch=matchMedia('(pointer: coarse)').matches;
+function setScrub(){
+  /* desktop: ~2 wheel gestures (~4 notches each ≈ 100px) ; touch: ~2 swipes */
+  const d=touch?Math.round(innerHeight*1.1):Math.round(Math.min(800,Math.max(640,innerHeight*.88)));
+  document.documentElement.style.setProperty('--scrub',RM?'0px':d+'px');
+}
+setScrub();addEventListener('resize',setScrub);
+/* phone framing: camera follows me across the stage (time → horizontal focus %) */
+const PAN=[[0,30],[.5,12],[1,18],[1.5,23],[2.5,37],[3,45],[3.5,50],[4.5,55],[5,58],[5.5,57],[6.5,50],[99,50]];
+const panAt=t=>{for(let i=1;i<PAN.length;i++){const[a,x]=PAN[i-1],[b,y]=PAN[i];if(t<=b)return x+(y-x)*Math.max(0,(t-a)/(b-a))}return 50};
+let dur=10,ready=false,cur=0,target=0,raf=0,p=0,lastPx=-1,useVideo=true;
+function progress(){const r=top.getBoundingClientRect(),d=top.offsetHeight-innerHeight;return d>0?Math.min(1,Math.max(0,-r.top/d)):1}
+function paint(){
+  stage.style.setProperty('--p',p.toFixed(4));
+  const portrait=innerWidth/innerHeight<1.25;
+  const px=portrait?panAt(ready?cur:p*dur):50;
+  if(Math.abs(px-lastPx)>.05){stage.style.setProperty('--px',px.toFixed(2)+'%');lastPx=px}
+  if(!ready||!useVideo){posterEnd.style.opacity=p>.55?Math.min(1,(p-.55)*3):0}
+}
+function tick(){
+  raf=0;p=progress();target=p*(dur-.05);
+  if(ready&&useVideo){
+    const diff=target-cur;cur=Math.abs(diff)<.01?target:cur+diff*.2;
+    if(!vid.seeking&&Math.abs(vid.currentTime-cur)>1/48)vid.currentTime=cur;
+    if(Math.abs(target-cur)>.005)raf=requestAnimationFrame(tick);
+  }
+  paint();
+}
+const kick=()=>{if(!raf)raf=requestAnimationFrame(tick)};
+addEventListener('scroll',kick,{passive:true});addEventListener('resize',kick);
+vid.addEventListener('seeked',()=>{if(Math.abs(vid.currentTime-cur)>1/48)kick()});
+
+if(RM){document.documentElement.classList.add('rm');posterEnd.style.opacity=1;stage.style.setProperty('--p',1);load.remove()}
+else{
+  const src='hero.mp4';
+  const go=url=>{vid.src=url;vid.load()};
+  vid.addEventListener('loadeddata',()=>{
+    dur=vid.duration||10;vid.pause();
+    const t0=performance.now(),probe=()=>{ready=true;stage.classList.add('ready');poster.style.opacity=0;posterEnd.style.opacity=0;cur=0;kick()};
+    let ok=false;vid.addEventListener('seeked',()=>{if(!ok){ok=true;probe()}},{once:true});
+    vid.currentTime=.001;
+    setTimeout(()=>{if(!ok){useVideo=false;load.textContent='';kick()}},2500); /* graceful fallback: crossfade stills */
+  },{once:true});
+  /* fetch whole file into memory so every frame is seekable (iOS-friendly) */
+  fetch(src).then(r=>{if(!r.ok)throw 0;const n=+r.headers.get('content-length')||0,rd=r.body&&r.body.getReader?r.body.getReader():null;
+    if(!rd)return r.blob();let got=0;const parts=[];
+    const pump=()=>rd.read().then(({done,value})=>{if(done)return new Blob(parts,{type:'video/mp4'});parts.push(value);got+=value.length;load.textContent=n?`Loading film ${Math.round(got/n*100)}%`:`Loading film ${(got/1e6).toFixed(1)} MB`;return pump()});
+    return pump()})
+   .then(b=>go(URL.createObjectURL(b))).catch(()=>go(src));
+  /* iOS sometimes needs a user gesture before it decodes frames */
+  addEventListener('touchstart',()=>{const pr=vid.play();if(pr)pr.then(()=>{vid.pause();kick()}).catch(()=>{})},{once:true,passive:true});
+}
+kick();
+
+/* nav solid after hero, parallax on about portrait */
+const par=[...document.querySelectorAll('[data-par]')];
+let r2=0;const onS=()=>{r2=0;nav.classList.toggle('solid',scrollY>top.offsetHeight-innerHeight-40);
+  if(!RM)par.forEach(el=>{const b=el.parentElement.getBoundingClientRect();if(b.bottom<0||b.top>innerHeight)return;const k=(b.top+b.height/2-innerHeight/2)/innerHeight;el.style.transform=`translateY(${(-9+k*el.dataset.par*-100).toFixed(2)}%)`})};
+addEventListener('scroll',()=>{if(!r2)r2=requestAnimationFrame(onS)},{passive:true});onS();
+
+/* inquiry */
+const EMAIL='disneyaganmontano@gmail.com';
+$('form').addEventListener('submit',e=>{e.preventDefault();
+  const n=$('fName').value.trim(),em=$('fEmail').value.trim();
+  if(!n||!/^\S+@\S+\.\S+$/.test(em)){$('fErr').textContent='Please add your name and a valid email.';return}
+  $('fErr').textContent='';
+  const body=`Hi! I'm ${n}${$('fBrand').value.trim()?' from '+$('fBrand').value.trim():''}.\n\nInterested in: ${$('fSvc').value}\n\n${$('fMsg').value.trim()}\n\nReply to: ${em}`;
+  $('sentTxt').textContent=body;$('mailLink').href=`mailto:${EMAIL}?subject=${encodeURIComponent('Inquiry — '+$('fSvc').value)}&body=${encodeURIComponent(body)}`;
+  $('form').style.display='none';$('sent').style.display='block';
+  $('copyBtn').onclick=()=>navigator.clipboard.writeText(body).then(()=>$('copyBtn').textContent='Copied').catch(()=>$('copyBtn').textContent='Select & copy above');
+});
+}
+</script>
+</body>
+</html>
