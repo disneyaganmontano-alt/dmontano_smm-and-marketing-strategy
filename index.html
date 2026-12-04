@@ -23,9 +23,9 @@ body{margin:0;background:var(--night);color:var(--cream);font:300 17px/1.65 var(
 img,video{display:block;max-width:100%}
 a{color:inherit}
 .wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,20px)}
-.band{padding:clamp(72px,10vw,140px) 0}
-.ttl{display:flex;flex-direction:column;gap:6px;line-height:1;margin:0 0 clamp(36px,5vw,64px)}
-.ttl .s{font:400 clamp(60px,8.6vw,118px)/1.2 var(--script);display:block;order:2;padding:0 .2em .08em 0;letter-spacing:.01em}
+.band{padding:clamp(40px,4.5vw,64px) 0}
+.ttl{display:flex;flex-direction:column;gap:2px;line-height:1;margin:0 0 clamp(16px,2vw,24px)}
+.ttl .s{font:400 clamp(40px,4.6vw,64px)/1.2 var(--script);display:block;order:2;padding:0 .2em .08em 0;letter-spacing:.01em}
 .ttl .c{font:500 clamp(12px,1.1vw,14px)/1.2 var(--sans);letter-spacing:.34em;text-transform:uppercase;order:1;position:static!important;transform:none!important;font-size:clamp(12px,1.1vw,14px)!important;opacity:.85}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:.6em;min-height:48px;padding:0 26px;background:var(--gold);color:#1a1310;font:500 12px/1 var(--sans);letter-spacing:.28em;text-transform:uppercase;text-decoration:none;border:0;cursor:pointer;transition:background .3s,color .3s}
 .btn:hover{background:var(--cream)}
@@ -164,7 +164,7 @@ a{color:inherit}
 .sk{max-width:600px;list-style:none;margin:0;padding:0;border-top:1px solid rgba(239,232,223,.2)}
 .sk li{display:flex;justify-content:space-between;gap:20px;padding:15px 0;border-bottom:1px solid rgba(239,232,223,.2);font:400 14px/1.4 var(--sans);letter-spacing:.24em;text-transform:uppercase}
 .sk li span{letter-spacing:.04em;text-transform:none;color:#b9aca2;font-size:14px;text-align:right}
-.tools{margin-top:clamp(80px,11vw,150px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,3vw,48px);max-width:1100px}
+.tools{margin-top:clamp(20px,2.5vw,32px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,3vw,48px);max-width:1100px}
 .tools h4{font:400 12px/1.5 var(--sans);letter-spacing:.34em;text-transform:uppercase;color:var(--gold);margin:0 0 6px}
 .tools .why{font:italic 400 19px/1.35 var(--serif);margin:0 0 18px;color:#cfc4b8}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
@@ -178,7 +178,7 @@ a{color:inherit}
   <div class="wrap">
     <h2 class="ttl rv"><span class="c">Hard</span><span class="s">Skills</span></h2>
     <ul class="sk rv" id="skillList"></ul>
-    <div class="ttl rv" style="margin-top:clamp(80px,11vw,140px);margin-bottom:0"><span class="c">Tools</span><span class="s" style="color:#e2c49c">I use</span></div>
+    <div class="ttl rv" style="margin-top:clamp(40px,5vw,64px);margin-bottom:0"><span class="c">Tools</span><span class="s" style="color:#e2c49c">I use</span></div>
     <div class="tools" id="tools"></div>
   </div>
 </section>
@@ -279,7 +279,7 @@ a{color:inherit}
 <style>
 #cases{background:var(--night);border-top:1px solid rgba(239,232,223,.08)}
 #cases .ttl .s{color:#d6b48a}#cases .ttl .c{left:.1em;top:-.3em}
-.case{display:grid;grid-template-columns:1fr;gap:clamp(28px,4vw,48px);padding:clamp(40px,5vw,64px) 0;border-top:1px solid rgba(239,232,223,.15)}
+.case{display:grid;grid-template-columns:1fr;gap:clamp(20px,3vw,36px);padding:clamp(24px,3vw,40px) 0;border-top:1px solid rgba(239,232,223,.15)}
 .ba{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,2.4vw,32px)}
 .ba{align-items:start}.ba figure,.case .one{margin:0}.ba span{display:block;font:500 12px var(--sans);letter-spacing:.32em;text-transform:uppercase;color:var(--gold);margin-bottom:10px}
 .ba img,.case .one img{width:100%;height:auto;display:block;box-shadow:0 20px 40px -24px rgba(0,0,0,.8)}
@@ -321,8 +321,8 @@ a{color:inherit}
 
 <style>
 #packages{background:var(--cream);color:var(--ink);padding-top:0}
-.pk-band{background:#5d2430;color:var(--cream);text-align:center;padding:clamp(56px,8vw,110px) 20px}
-.pk-band .ttl{margin:0}.pk-band .ttl{align-items:center}.pk-band .ttl .s{font-size:clamp(72px,11vw,150px)}.pk-band .ttl .c{left:46%;top:.35em;font-size:clamp(14px,1.8vw,24px)}
+.pk-band{background:#5d2430;color:var(--cream);text-align:center;padding:clamp(32px,4vw,56px) 20px}
+.pk-band .ttl{margin:0}.pk-band .ttl{align-items:center}.pk-band .ttl .s{font-size:clamp(46px,5.6vw,80px)}.pk-band .ttl .c{left:46%;top:.35em;font-size:clamp(14px,1.8vw,24px)}
 .pkgs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:clamp(56px,7vw,96px)}
 .pkg{padding:8px clamp(20px,2.6vw,40px) 12px;display:flex;flex-direction:column}
 .pkg+.pkg{border-left:1px solid rgba(29,23,21,.2)}
@@ -353,7 +353,7 @@ a{color:inherit}
 
 <style>
 #contact{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:#120e0d;min-height:100svh;isolation:isolate;text-shadow:0 1px 10px rgba(0,0,0,.6)}
-.cl{position:relative;padding:clamp(80px,9vw,130px) max(5vw,22px)}
+.cl{position:relative;padding:clamp(48px,5vw,80px) max(5vw,22px)}
 #contact .ttl .s{color:#d6b48a;margin-left:.1em}#contact .ttl .c{left:1.1em;top:-.35em;font-size:clamp(18px,2.2vw,30px)}
 .cl .lede2{font:italic 400 clamp(21px,1.9vw,26px)/1.4 var(--serif);margin:-16px 0 32px;max-width:30ch}
 .ci{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-bottom:40px}
