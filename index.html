@@ -210,6 +210,24 @@ a{color:inherit}
 .shot .ph b{font:400 clamp(30px,3vw,44px)/1.2 var(--script);color:var(--sand);opacity:.6;font-weight:400}
 .shot figcaption a{display:flex;justify-content:space-between;gap:8px;font:500 11px/1.3 var(--sans);letter-spacing:.22em;text-transform:uppercase;text-decoration:none;border-top:1px solid rgba(239,232,223,.25);padding-top:10px}
 .shot figcaption a:hover{color:var(--gold)}
+.igopen{position:absolute;inset:0;width:100%;height:100%;border:0;padding:0;margin:0;background:transparent;cursor:pointer;color:#fff}
+.igopen .play{pointer-events:none}
+.shot .med:hover .play,.igopen:focus-visible .play{background:var(--gold);color:#1a1310;transform:scale(1.08)}
+.igopen .badge{position:absolute;top:10px;right:10px;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:rgba(18,14,13,.6);backdrop-filter:blur(4px);color:#fff}
+.igopen .hint{position:absolute;left:50%;bottom:14px;transform:translate(-50%,8px);opacity:0;padding:8px 16px;background:rgba(18,14,13,.75);backdrop-filter:blur(4px);border:1px solid rgba(180,140,90,.6);font:500 11px var(--sans);letter-spacing:.24em;text-transform:uppercase;white-space:nowrap;transition:opacity .3s,transform .3s}
+.shot .med:hover .hint,.igopen:focus-visible .hint{opacity:1;transform:translate(-50%,0)}
+@media(hover:none){.igopen .hint{opacity:1;transform:translate(-50%,0);font-size:10px;padding:6px 12px}}
+.igm{position:fixed;inset:0;z-index:120;display:none;align-items:center;justify-content:center;padding:max(2vh,12px) 12px;background:rgba(10,8,7,.9);backdrop-filter:blur(6px)}
+.igm.on{display:flex}
+.igm-box{position:relative;width:min(500px,100%);max-height:100%;display:flex;flex-direction:column;gap:12px}
+.igm-body{overflow:auto;max-height:calc(100svh - 120px);border-radius:4px;background:#fff;min-height:220px;overscroll-behavior:contain}
+.igm-body .instagram-media{margin:0!important;min-width:0!important;max-width:100%!important;width:100%!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+.igm-body iframe{display:block;width:100%!important;min-width:0!important}
+.igm-load{display:grid;place-items:center;min-height:220px;color:#6b5d54;font:400 14px var(--sans);letter-spacing:.08em}
+.igm-x{position:absolute;top:-6px;right:-6px;transform:translate(0,-100%);width:44px;height:44px;border-radius:50%;border:1px solid rgba(239,232,223,.4);background:rgba(18,14,13,.7);color:#fff;font-size:22px;cursor:pointer}
+.igm-go{align-self:center;display:inline-flex;gap:10px;align-items:center;padding:12px 22px;background:var(--gold);color:#1a1310;text-decoration:none;font:500 11px var(--sans);letter-spacing:.26em;text-transform:uppercase}
+.igm-go:hover{background:#cfa874}
+@media(max-width:560px){.igm-x{top:4px;right:4px;transform:none;z-index:2}}
 .posts{align-items:start}
 .wait{position:relative;font:italic 400 17px/1.3 var(--serif);color:#cdb9a6}
 .brandset .meta{font:400 12px/1.6 var(--sans);letter-spacing:.3em;text-transform:uppercase;color:#cdb9a6;margin-top:14px}
@@ -457,13 +475,13 @@ const TOOLS=[
 /* WORK: to show a piece, save its file into assets/work/ and set src:'assets/work/your-file.jpg' (or .mp4) */
 const IG='https://www.instagram.com/p/';
 const CLIENTS=[
- {n:'Realty',m:'Real estate content',items:[{u:IG+'DexJ-P1mS88/?img_index=1',src:'work-realty-1.jpg'},{u:IG+'DdUhemlmdkQ/?img_index=1',src:'work-realty-2.jpg'},{u:IG+'DgBXPBVH2zL/?img_index=1',src:'work-realty-3.jpg'}]},
- {n:'Restaurant',m:'Food & hospitality',items:[{u:IG+'DcylEIQFsTj/',src:'work-restaurant-1.jpg'},{u:IG+'De9LjrdFXl4/',src:'work-restaurant-2.jpg'},{u:IG+'DgdDGkdideV/?img_index=2',src:'work-restaurant-3.jpg'}]},
- {n:'Christian Journals',m:'Faith-based brand',items:[{u:IG+'DePGwNJkWfu/?img_index=1',src:'work-cj-1.jpg'},{u:IG+'DXNB4bclosp/',src:'work-cj-2.jpg'},{u:IG+'De1xN7jkWzB/?img_index=1',src:'work-cj-3.jpg'}]},
- {n:'Ascarma',m:'Consulting brand',items:[{u:IG+'DfDhQvgDaOB/',src:'work-ascarma-1.jpg'},{u:IG+'DgEEVgIR5Rb/',src:'work-ascarma-2.jpg'},{u:IG+'DgOWr7NH1VO/?img_index=6',src:'work-ascarma-3.jpg'}]},
- {n:'Xrayai',m:'Website audit tool',items:[{u:IG+'Dbm0lVhDbNU/',src:'work-xrayai-1.jpg'},{u:IG+'Db2cMzviQfn/',src:'work-xrayai-2.jpg'},{u:IG+'DeF6HAdn2ap/?img_index=1',src:'work-xrayai-3.jpg'}]},
- {n:'Short-form reels',m:'Editing · captions · pacing',v:1,items:[{u:IG+'Df2NPOnI4Be/',src:'work-reel-1.jpg'},{u:IG+'Deo9PYEjA8-/',src:'work-reel-2.jpg'},{u:IG+'DfE-eWqAle4/',src:'work-reel-3.jpg'}]},
- {n:'AI videos',m:'AI-produced video',v:1,items:[{u:IG+'DeQre9rCDGT/',src:'work-ai-1.jpg'},{u:IG+'DgMWK8Eizw0/',src:'work-ai-2.jpg'},{u:IG+'Dfn2pkWDcae/',src:'work-ai-3.jpg'}]}
+ {n:'Realty',m:'Real estate content',items:[{k:'c',u:IG+'DexJ-P1mS88/?img_index=1',src:'work-realty-1.jpg'},{k:'c',u:IG+'DdUhemlmdkQ/?img_index=1',src:'work-realty-2.jpg'},{k:'c',u:IG+'DgBXPBVH2zL/?img_index=1',src:'work-realty-3.jpg'}]},
+ {n:'Restaurant',m:'Food & hospitality',items:[{k:'i',u:IG+'DcylEIQFsTj/',src:'work-restaurant-1.jpg'},{k:'i',u:IG+'De9LjrdFXl4/',src:'work-restaurant-2.jpg'},{k:'c',u:IG+'DgdDGkdideV/?img_index=2',src:'work-restaurant-3.jpg'}]},
+ {n:'Christian Journals',m:'Faith-based brand',items:[{k:'c',u:IG+'DePGwNJkWfu/?img_index=1',src:'work-cj-1.jpg'},{k:'i',u:IG+'DXNB4bclosp/',src:'work-cj-2.jpg'},{k:'c',u:IG+'De1xN7jkWzB/?img_index=1',src:'work-cj-3.jpg'}]},
+ {n:'Ascarma',m:'Consulting brand',items:[{k:'v',u:IG+'DfDhQvgDaOB/',src:'work-ascarma-1.jpg'},{k:'v',u:IG+'DgEEVgIR5Rb/',src:'work-ascarma-2.jpg'},{k:'c',u:IG+'DgOWr7NH1VO/?img_index=6',src:'work-ascarma-3.jpg'}]},
+ {n:'Xrayai',m:'Website audit tool',items:[{k:'v',u:IG+'Dbm0lVhDbNU/',src:'work-xrayai-1.jpg'},{k:'v',u:IG+'Db2cMzviQfn/',src:'work-xrayai-2.jpg'},{k:'c',u:IG+'DeF6HAdn2ap/?img_index=1',src:'work-xrayai-3.jpg'}]},
+ {n:'Short-form reels',m:'Editing · captions · pacing',v:1,items:[{k:'v',u:IG+'Df2NPOnI4Be/',src:'work-reel-1.jpg'},{k:'v',u:IG+'Deo9PYEjA8-/',src:'work-reel-2.jpg'},{k:'v',u:IG+'DfE-eWqAle4/',src:'work-reel-3.jpg'}]},
+ {n:'AI videos',m:'AI-produced video',v:1,items:[{k:'v',u:IG+'DeQre9rCDGT/',src:'work-ai-1.jpg'},{k:'v',u:IG+'DgMWK8Eizw0/',src:'work-ai-2.jpg'},{k:'v',u:IG+'Dfn2pkWDcae/',src:'work-ai-3.jpg'}]}
 ];
 const DOCS=[{"k": "Assess", "t": "Social Media Account Audit", "d": "Instagram profile audits for two brands: an overall grade, profile and bio review, content and engagement analysis, and the biggest opportunities to fix first.", "files": [{"n": "Instagram Profile Grader · Ascarma", "p": ["docs-audit_ascarma-1.jpg", "docs-audit_ascarma-2.jpg", "docs-audit_ascarma-3.jpg", "docs-audit_ascarma-4.jpg", "docs-audit_ascarma-5.jpg", "docs-audit_ascarma-6.jpg", "docs-audit_ascarma-7.jpg"]}, {"n": "Instagram Profile Grader · Xrayai", "p": ["docs-audit_xrayai-1.jpg", "docs-audit_xrayai-2.jpg", "docs-audit_xrayai-3.jpg", "docs-audit_xrayai-4.jpg", "docs-audit_xrayai-5.jpg", "docs-audit_xrayai-6.jpg", "docs-audit_xrayai-7.jpg"]}]}, {"k": "Plan", "t": "Growth Strategy & Plan", "d": "Instagram growth action plans built from the audits: the core diagnosis, recommended positioning, the fixes in priority order, content hooks and a 30-day action plan.", "files": [{"n": "Ascarma · Instagram Growth Action Plan", "p": ["docs-plan_ascarma-1.jpg", "docs-plan_ascarma-2.jpg", "docs-plan_ascarma-3.jpg", "docs-plan_ascarma-4.jpg", "docs-plan_ascarma-5.jpg", "docs-plan_ascarma-6.jpg"]}, {"n": "Xrayai · Instagram Growth Action Plan", "p": ["docs-plan_xrayai-1.jpg", "docs-plan_xrayai-2.jpg", "docs-plan_xrayai-3.jpg", "docs-plan_xrayai-4.jpg", "docs-plan_xrayai-5.jpg"]}]}, {"k": "Publish", "t": "Social Media Calendar", "d": "Five complete content calendars for LinkedIn, Facebook, Instagram and X. Each book holds the day-by-day calendar with hooks, captions, CTAs and hashtags, plus its content pillars and hashtag bank.", "cal": 1}, {"k": "Measure", "t": "Social Media Analytics Report", "d": "Weekly performance reports across LinkedIn, Facebook, Instagram and Threads: an executive summary, platform-by-platform charts and what the numbers mean for the following week.", "files": [{"n": "Weekly report · Jul 1–7, 2026", "p": ["docs-an_jul1-01.jpg", "docs-an_jul1-02.jpg", "docs-an_jul1-03.jpg", "docs-an_jul1-04.jpg", "docs-an_jul1-05.jpg", "docs-an_jul1-06.jpg", "docs-an_jul1-07.jpg", "docs-an_jul1-08.jpg", "docs-an_jul1-09.jpg", "docs-an_jul1-10.jpg", "docs-an_jul1-11.jpg"]}, {"n": "Weekly report · Jul 8–14, 2026", "p": ["docs-an_jul8-01.jpg", "docs-an_jul8-02.jpg", "docs-an_jul8-03.jpg", "docs-an_jul8-04.jpg", "docs-an_jul8-05.jpg", "docs-an_jul8-06.jpg", "docs-an_jul8-07.jpg", "docs-an_jul8-08.jpg", "docs-an_jul8-09.jpg", "docs-an_jul8-10.jpg", "docs-an_jul8-11.jpg"]}, {"n": "Xrayai · Jul 15–22, 2026", "p": ["docs-an_xray_jul15-01.jpg", "docs-an_xray_jul15-02.jpg", "docs-an_xray_jul15-03.jpg", "docs-an_xray_jul15-04.jpg", "docs-an_xray_jul15-05.jpg", "docs-an_xray_jul15-06.jpg", "docs-an_xray_jul15-07.jpg", "docs-an_xray_jul15-08.jpg", "docs-an_xray_jul15-09.jpg", "docs-an_xray_jul15-10.jpg", "docs-an_xray_jul15-11.jpg", "docs-an_xray_jul15-12.jpg"]}, {"n": "Xrayai · Jul 23–29, 2026", "p": ["docs-an_xray_jul23-1.jpg", "docs-an_xray_jul23-2.jpg", "docs-an_xray_jul23-3.jpg", "docs-an_xray_jul23-4.jpg", "docs-an_xray_jul23-5.jpg", "docs-an_xray_jul23-6.jpg", "docs-an_xray_jul23-7.jpg", "docs-an_xray_jul23-8.jpg"]}, {"n": "Xrayai · Jul 30 – Aug 5, 2026", "p": ["docs-an_xray_jul30-1.jpg", "docs-an_xray_jul30-2.jpg", "docs-an_xray_jul30-3.jpg", "docs-an_xray_jul30-4.jpg", "docs-an_xray_jul30-5.jpg", "docs-an_xray_jul30-6.jpg", "docs-an_xray_jul30-7.jpg", "docs-an_xray_jul30-8.jpg"]}]}];
 const CASES=[
@@ -509,10 +527,12 @@ const slug=n=>n.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 const ini=n=>n.replace(/[^A-Za-z0-9 ]/g,'').split(' ').map(w=>w[0]).join('').slice(0,2);
 $('skillList').innerHTML=SKILLS.map(([a,b])=>`<li>${esc(a)}<span>${esc(b)}</span></li>`).join('');
 $('tools').innerHTML=TOOLS.map(g=>`<div class="rv"><h4>${esc(g.t)}</h4><p class="why">${esc(g.w)}</p><div class="chips">${g.x.map(x=>`<span><i><img src="logo-${slug(x)}.png" alt="" loading="lazy" onerror="this.remove()">${esc(ini(x))}</i>${esc(x)}</span>`).join('')}</div></div>`).join('');
-const media=(c,it,i)=>{const lbl=`${c.n} · ${c.v?'video':'post'} ${i+1}`;
-  const inner=it.src?(/\.(mp4|webm)$/i.test(it.src)?`<video src="${esc(it.src)}" controls muted playsinline preload="metadata" aria-label="${esc(lbl)}"></video>`:`<img src="${esc(it.src)}" alt="${esc(lbl)}" loading="lazy">`)
+const media=(c,it,i)=>{const k=it.k||(c.v?'v':'i');const lbl=`${c.n} · ${k==='v'?'video':k==='c'?'carousel':'post'} ${i+1}`;
+  const inner=it.src?`<img src="${esc(it.src)}" alt="${esc(lbl)}" loading="lazy">`
    :`<div class="ph"><b>${esc(c.n)}</b><span class="note" style="color:#cdb9a6">${c.v?'Video':'Visual'} coming soon</span></div>`;
-  return `<figure class="shot${c.v?' v':''}"><div class="med">${inner}${c.v&&it.src?`<a class="play" href="${esc(it.u)}" target="_blank" rel="noopener" aria-label="Play ${esc(lbl)} on Instagram">▶</a>`:''}</div><figcaption><a href="${esc(it.u)}" target="_blank" rel="noopener"><span>${c.v?'Watch':'View'} on Instagram</span><span>↗</span></a></figcaption></figure>`};
+  const ov=!it.src?'':k==='v'?`<span class="play" aria-hidden="true">▶</span>`:k==='c'?`<span class="badge" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="7" y="3" width="14" height="14" rx="2"/><path d="M3 7v12a2 2 0 0 0 2 2h12"/></svg></span><span class="hint" aria-hidden="true">View slides</span>`:`<span class="hint" aria-hidden="true">View post</span>`;
+  const open=it.src?`<button class="igopen" type="button" data-ig="${esc(it.u)}" data-k="${k}" aria-label="${k==='v'?'Play':'Open'} ${esc(lbl)} here">${ov}</button>`:'';
+  return `<figure class="shot${c.v?' v':''}"><div class="med">${inner}${open}</div><figcaption><a href="${esc(it.u)}" target="_blank" rel="noopener"><span>View on Instagram</span><span>↗</span></a></figcaption></figure>`};
 $('brands').innerHTML=CLIENTS.map(c=>`<div class="brandset rv"><div><h3>${esc(c.n).replace('Short-form','<span class="nw">Short-form</span>')}</h3><div class="meta">${esc(c.m)} · made by me</div></div><div class="posts">${c.items.map((it,i)=>media(c,it,i)).join('')}</div></div>`).join('');
 /* show every piece at its true shape, never cropped */
 document.querySelectorAll('.shot img').forEach(im=>{const set=()=>{if(im.naturalWidth)im.parentElement.style.setProperty('--ar',im.naturalWidth+'/'+im.naturalHeight)};im.complete?set():im.addEventListener('load',set)});
@@ -652,6 +672,22 @@ $('form').addEventListener('submit',async e=>{e.preventDefault();
 });
 }
 
+
+/* ===== Instagram posts open in a lightbox (videos play, carousels swipe) ===== */
+addEventListener('DOMContentLoaded',()=>{const $=id=>document.getElementById(id),m=$('igm'),body=$('igmBody'),go=$('igmGo');let last=null,loaded=null;
+ const loadJs=()=>loaded||(loaded=new Promise((res,rej)=>{if(window.instgrm)return res();const s=document.createElement('script');s.async=true;s.src='https://www.instagram.com/embed.js';s.onload=res;s.onerror=rej;document.head.appendChild(s)}));
+ const perma=u=>{const id=(u.match(/\/(?:p|reel|tv)\/([^/?#]+)/)||[])[1];return id?'https://www.instagram.com/p/'+id+'/':u};
+ function open(u,trigger){last=trigger;const p=perma(u);go.href=u;
+  body.innerHTML='<div class="igm-load">Loading post…</div><blockquote class="instagram-media" data-instgrm-permalink="'+p+'?utm_source=ig_embed" data-instgrm-version="14" style="display:none"><a href="'+p+'">View this post on Instagram</a></blockquote>';
+  m.classList.add('on');document.documentElement.style.overflow='hidden';m.querySelector('.igm-x').focus();
+  loadJs().then(()=>{const bq=body.querySelector('blockquote');if(bq)bq.style.display='';window.instgrm.Embeds.process();
+    const t=setInterval(()=>{if(body.querySelector('iframe')){const l=body.querySelector('.igm-load');l&&l.remove();clearInterval(t)}},150);setTimeout(()=>clearInterval(t),15000)})
+   .catch(()=>{body.innerHTML='<div class="igm-load" style="padding:24px;text-align:center">This post could not load here.<br>Use “View on Instagram” below.</div>'})}
+ function close(){m.classList.remove('on');body.innerHTML='';document.documentElement.style.overflow='';last&&last.focus&&last.focus()}
+ document.addEventListener('click',e=>{const b=e.target.closest('.igopen');if(b){e.preventDefault();open(b.dataset.ig,b)}});
+ m.addEventListener('click',e=>{if(e.target===m||e.target.closest('.igm-x'))close()});
+ addEventListener('keydown',e=>{if(e.key==='Escape'&&m.classList.contains('on'))close()});
+});
 /* ===== gold cursor + gold dust ===== */
 (()=>{if(!matchMedia('(hover: hover) and (pointer: fine)').matches)return;
 document.documentElement.classList.add('gold-cursor');
@@ -673,5 +709,6 @@ function step(){x.clearRect(0,0,W,H);x.globalCompositeOperation='lighter';
  raf=P.length?requestAnimationFrame(step):0;if(!raf)x.clearRect(0,0,W,H)}
 })();
 </script>
+<div class="igm" id="igm" role="dialog" aria-modal="true" aria-label="Instagram post"><div class="igm-box"><button class="igm-x" type="button" aria-label="Close">×</button><div class="igm-body" id="igmBody"></div><a class="igm-go" id="igmGo" href="#" target="_blank" rel="noopener">View on Instagram <span aria-hidden="true">↗</span></a></div></div>
 </body>
 </html>
