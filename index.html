@@ -219,7 +219,7 @@ a{color:inherit}
 @media(hover:none){.igopen .hint{opacity:1;transform:translate(-50%,0);font-size:10px;padding:6px 12px}}
 .igm{position:fixed;inset:0;z-index:120;display:none;align-items:center;justify-content:center;padding:max(2vh,12px) 12px;background:rgba(10,8,7,.9);backdrop-filter:blur(6px)}
 .igm.on{display:flex}
-.igm-box{position:relative;width:min(500px,100%);max-height:100%;display:flex;flex-direction:column;gap:12px}
+.igm-box{position:relative;width:min(500px,100%,max(300px,calc((100svh - 230px)*.8)));max-height:100%;display:flex;flex-direction:column;gap:12px}
 .igm-body{overflow:auto;max-height:calc(100svh - 120px);border-radius:4px;background:#fff;min-height:220px;overscroll-behavior:contain}
 .igm-body .instagram-media{margin:0!important;min-width:0!important;max-width:100%!important;width:100%!important;border:0!important;border-radius:0!important;box-shadow:none!important}
 .igm-body iframe{display:block;width:100%!important;min-width:0!important}
@@ -337,6 +337,11 @@ a{color:inherit}
 #kind{background:var(--tan);color:var(--ink);text-align:center}
 #kind .ttl{align-items:center}#kind .ttl .s{order:1}#kind .ttl .c{order:2}#kind .ttl .s{color:var(--wine2)}#kind .ttl .c{left:50%;transform:translateX(-30%);bottom:-.2em}
 .quotes{columns:3 300px;column-gap:20px;text-align:left}
+.quotes.few{columns:auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px;align-items:start;max-width:860px;margin:0 auto}
+.quotes.few .q{margin:0}.quotes.few .q:nth-child(n+3){display:none}
+.qmore{margin-top:28px;background:var(--ink);color:var(--cream);border-color:var(--ink)}.qmore:hover{background:var(--wine2);border-color:var(--wine2);color:var(--cream)}
+.quotes:not(.few) .q{animation:qin .5s both}@keyframes qin{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.quotes .q{animation:none}}
 .q{break-inside:avoid;margin:0 0 20px;background:var(--cream);padding:14px 14px 22px;display:block}
 .q .fr{background:#fff;border:1px solid rgba(29,23,21,.12);display:flex;align-items:center;justify-content:center;padding:10px;min-height:120px}
 .q .fr img{display:block;max-width:100%;height:auto}
@@ -573,7 +578,7 @@ fetch('calendars.json').then(r=>r.json()).then(j=>{BOOKS=j;
   showBook(0);
 }).catch(()=>{$('books'+ci).innerHTML='<li><span class="note">The calendars could not load. Please refresh.</span></li>'});
 $('caseList').innerHTML=CASES.map(c=>{const m=c.media;const vis=m.type==='ba'?`<div class="ba"><figure><span>Before</span><img src="${esc(m.before)}" alt="${esc(c.t)}, feed before" loading="lazy"></figure><figure><span>After</span><img src="${esc(m.after)}" alt="${esc(c.t)}, feed after" loading="lazy"></figure></div>`:`<figure class="one"><img src="${esc(m.src)}" alt="${esc(m.cap)}" loading="lazy"><figcaption>${esc(m.cap)}</figcaption></figure>`;return `<article class="case rv">${vis}<div><span class="k">${esc(c.k)}</span><h3>${esc(c.t)}</h3><dl>${c.rows.map(r=>`<div><dt>${esc(r[0])}</dt><dd>${esc(r[1])}</dd></div>`).join('')}</dl></div></article>`}).join('');
-$('quotes').innerHTML=QUOTES.length?`<div class="quotes">${QUOTES.map(q=>`<figure class="q"><div class="fr"><img src="kind-${esc(q.img)}.jpg" alt="Screenshot of feedback from ${esc(q.n)}" loading="lazy"></div><blockquote>“${esc(q.q)}”</blockquote><figcaption>${esc(q.n)}${q.ctx?`<span>${esc(q.ctx)}</span>`:''}</figcaption></figure>`).join('')}</div>`:`<p class="empty">Client words will live here soon. In the meantime, the work speaks first.</p><a class="btn" href="#work" style="margin-top:28px">Explore my work</a>`;
+$('quotes').innerHTML=QUOTES.length?`<div class="quotes${QUOTES.length>2?' few':''}" id="qwrap">${QUOTES.map(q=>`<figure class="q"><div class="fr"><img src="kind-${esc(q.img)}.jpg" alt="Screenshot of feedback from ${esc(q.n)}" loading="lazy"></div><blockquote>“${esc(q.q)}”</blockquote><figcaption>${esc(q.n)}${q.ctx?`<span>${esc(q.ctx)}</span>`:''}</figcaption></figure>`).join('')}</div>${QUOTES.length>2?`<button class="btn qmore" id="qmore" type="button" aria-expanded="false" aria-controls="qwrap">View more testimonials</button>`:''}`:`<p class="empty">Client words will live here soon. In the meantime, the work speaks first.</p><a class="btn" href="#work" style="margin-top:28px">Explore my work</a>`;
 $('pkgs').innerHTML=PKGS.map(p=>`<div class="pkg rv${p.feat?' feat':''}"><h3>${esc(p.t)} package</h3><div class="pr">${esc(PRICE)}</div><p class="fit">${esc(p.f)}</p><ul>${p.l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('');
 $('yr').textContent=new Date().getFullYear();
 if(CALENDLY)document.querySelectorAll('[data-cal]').forEach(a=>{a.href=CALENDLY;a.target='_blank';a.rel='noopener'});
@@ -673,6 +678,10 @@ $('form').addEventListener('submit',async e=>{e.preventDefault();
 }
 
 
+
+/* ===== testimonials: show 2, then View more ===== */
+document.addEventListener('click',e=>{const b=e.target.closest('#qmore');if(!b)return;const w=document.getElementById('qwrap');const open=w.classList.toggle('few')===false;
+ b.setAttribute('aria-expanded',open);b.textContent=open?'Show fewer':'View more testimonials';if(!open)document.getElementById('kind').scrollIntoView({behavior:'smooth'})});
 /* ===== Instagram posts open in a lightbox (videos play, carousels swipe) ===== */
 addEventListener('DOMContentLoaded',()=>{const $=id=>document.getElementById(id),m=$('igm'),body=$('igmBody'),go=$('igmGo');let last=null,loaded=null;
  const loadJs=()=>loaded||(loaded=new Promise((res,rej)=>{if(window.instgrm)return res();const s=document.createElement('script');s.async=true;s.src='https://www.instagram.com/embed.js';s.onload=res;s.onerror=rej;document.head.appendChild(s)}));
