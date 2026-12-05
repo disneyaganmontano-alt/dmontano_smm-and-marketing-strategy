@@ -180,7 +180,8 @@ a{color:inherit}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chips span{display:inline-flex;align-items:center;gap:9px;padding:8px 14px 8px 8px;border:1px solid rgba(239,232,223,.22);background:rgba(18,14,13,.55);font-size:14px;white-space:nowrap;transition:border-color .3s,background .3s}
 .chips span:hover{border-color:var(--gold);background:rgba(107,26,38,.5)}
-.chips i{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font:500 10px/1 var(--sans);font-style:normal;background:var(--cream);color:var(--ink)}
+.chips i{position:relative;overflow:hidden;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font:500 10px/1 var(--sans);font-style:normal;background:var(--cream);color:var(--ink)}
+.chips i img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:3px;background:#fff;border-radius:50%}
 @media(max-width:900px){.tools{grid-template-columns:1fr}.fixbg img{width:100%;right:0;object-position:48% 20%;opacity:.35}.fixbg::after{background:linear-gradient(180deg,rgba(18,14,13,.75),rgba(18,14,13,.9))}}
 </style>
 <section id="skills" class="band">
@@ -451,7 +452,7 @@ const SKILLS=[
 const TOOLS=[
  {t:'Social media & marketing',w:'Where the work is planned, published and measured.',x:['Meta Business Suite','Metricool','HubSpot','GoHighLevel','ActiveCampaign']},
  {t:'AI & content creation',w:'Where ideas become copy, visuals and video.',x:['ChatGPT','Claude','Gemini','Google Flow','Higgsfield','HeyGen','ElevenLabs','CapCut','Adobe Premiere Pro','Photoshop','Figma']},
- {t:'Automation & workflow',w:'What keeps it consistent behind the scenes.',x:['Zapier','Make','n8n','Airtable','Webhooks','Google Workspace']}
+ {t:'Automation & workflow',w:'What keeps it consistent behind the scenes.',x:['Zapier','Make','n8n','Airtable','Google Workspace']}
 ];
 /* WORK: to show a piece, save its file into assets/work/ and set src:'assets/work/your-file.jpg' (or .mp4) */
 const IG='https://www.instagram.com/p/';
@@ -504,9 +505,10 @@ const CFG=window.DM_CONFIG||{},CALENDLY=CFG.BOOKING||'';
 
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $=id=>document.getElementById(id);
+const slug=n=>n.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 const ini=n=>n.replace(/[^A-Za-z0-9 ]/g,'').split(' ').map(w=>w[0]).join('').slice(0,2);
 $('skillList').innerHTML=SKILLS.map(([a,b])=>`<li>${esc(a)}<span>${esc(b)}</span></li>`).join('');
-$('tools').innerHTML=TOOLS.map(g=>`<div class="rv"><h4>${esc(g.t)}</h4><p class="why">${esc(g.w)}</p><div class="chips">${g.x.map(x=>`<span><i>${esc(ini(x))}</i>${esc(x)}</span>`).join('')}</div></div>`).join('');
+$('tools').innerHTML=TOOLS.map(g=>`<div class="rv"><h4>${esc(g.t)}</h4><p class="why">${esc(g.w)}</p><div class="chips">${g.x.map(x=>`<span><i><img src="logo-${slug(x)}.png" alt="" loading="lazy" onerror="this.remove()">${esc(ini(x))}</i>${esc(x)}</span>`).join('')}</div></div>`).join('');
 const media=(c,it,i)=>{const lbl=`${c.n} · ${c.v?'video':'post'} ${i+1}`;
   const inner=it.src?(/\.(mp4|webm)$/i.test(it.src)?`<video src="${esc(it.src)}" controls muted playsinline preload="metadata" aria-label="${esc(lbl)}"></video>`:`<img src="${esc(it.src)}" alt="${esc(lbl)}" loading="lazy">`)
    :`<div class="ph"><b>${esc(c.n)}</b><span class="note" style="color:#cdb9a6">${c.v?'Video':'Visual'} coming soon</span></div>`;
