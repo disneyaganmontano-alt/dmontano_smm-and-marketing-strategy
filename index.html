@@ -210,6 +210,15 @@ a{color:inherit}
 .shot .ph b{font:400 clamp(30px,3vw,44px)/1.2 var(--script);color:var(--sand);opacity:.6;font-weight:400}
 .shot figcaption a{display:flex;justify-content:space-between;gap:8px;font:500 11px/1.3 var(--sans);letter-spacing:.22em;text-transform:uppercase;text-decoration:none;border-top:1px solid rgba(239,232,223,.25);padding-top:10px}
 .shot figcaption a:hover{color:var(--gold)}
+.car{position:absolute;inset:0;overflow:hidden;touch-action:pan-y;user-select:none}
+.car-track{display:flex;height:100%;transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+.car-track img{position:static!important;flex:0 0 100%;width:100%;height:100%;object-fit:contain;pointer-events:none}
+.car-b{position:absolute;top:50%;width:38px;height:38px;margin-top:-19px;border-radius:50%;border:1px solid rgba(180,140,90,.7);background:rgba(18,14,13,.6);backdrop-filter:blur(4px);color:#f3dcb2;font:400 24px/1 var(--serif);display:grid;place-items:center;cursor:pointer;transition:background .25s,opacity .25s;z-index:2;padding:0 0 3px}
+.car-b:hover{background:var(--gold);color:#1a1310}.car-b.prev{left:8px}.car-b.next{right:8px}.car-b[disabled]{opacity:0;pointer-events:none}
+.car-dots{position:absolute;left:0;right:0;bottom:5px;display:flex;justify-content:center;gap:5px;z-index:2}
+.car-dots i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.5);box-shadow:0 0 3px rgba(0,0,0,.5);transition:background .25s,transform .25s}
+.car-dots i.on{background:var(--gold);transform:scale(1.3)}
+.car-ct{position:absolute;top:10px;right:10px;z-index:2;padding:4px 10px;border-radius:12px;background:rgba(18,14,13,.6);color:#fff;font:500 11px var(--sans);letter-spacing:.08em}
 .igopen{position:absolute;inset:0;width:100%;height:100%;border:0;padding:0;margin:0;background:transparent;cursor:pointer;color:#fff}
 .igopen .play{pointer-events:none}
 .shot .med:hover .play,.igopen:focus-visible .play{background:var(--gold);color:#1a1310;transform:scale(1.08)}
@@ -378,6 +387,7 @@ a{color:inherit}
 .addon{margin-top:clamp(48px,6vw,80px);display:flex;flex-wrap:wrap;gap:20px 48px;justify-content:space-between;align-items:center;padding:28px clamp(20px,3vw,40px);border:1px solid rgba(29,23,21,.2)}
 .addon h4{font:400 44px/1.25 var(--script);color:var(--wine);margin:0}
 .addon p{margin:6px 0 0;max-width:62ch;font-size:16px}
+.addon+.addon{margin-top:16px}
 @media(max-width:900px){.pkgs{grid-template-columns:1fr}.pkg+.pkg{border-left:0;border-top:1px solid rgba(29,23,21,.2);padding-top:32px;margin-top:24px}.pkg.feat{margin-top:24px}}
 </style>
 <section id="packages" class="band">
@@ -388,6 +398,10 @@ a{color:inherit}
     <div class="addon rv">
       <div><h4>Systems add-on</h4><p>Add a marketing workflow to any package: automated content approvals, scheduling pipelines, lead capture with CRM follow-ups, or a monthly reporting dashboard — built in Zapier, Make or n8n.</p></div>
       <a class="btn" href="#contact" data-cal data-svc="Systems add-on">Ask about systems</a>
+    </div>
+    <div class="addon rv">
+      <div><h4>Landing Page add-on</h4><p>A clean, conversion-focused website or landing page for your business, paired with a simple backend made for everyday use: see every inquiry, keep track of leads and booked calls, and update your details yourself, with no tech skills needed.</p></div>
+      <a class="btn" href="#contact" data-cal data-svc="Landing Page add-on">Ask about landing pages</a>
     </div>
   </div>
 </section>
@@ -434,7 +448,7 @@ footer a{text-decoration:none}
     <form id="form" class="rv" novalidate>
       <div class="two"><label>Name<input id="fName" name="name" autocomplete="name" required></label><label>Email<input id="fEmail" name="email" type="email" autocomplete="email" required></label></div>
       <div class="two"><label>Brand / business<input id="fBrand" name="brand"></label>
-        <label>I'm interested in<select id="fSvc" name="service"><option>Social media management</option><option>Strategy &amp; content planning</option><option>Content creation &amp; short-form video</option><option>AI video production</option><option>Systems add-on</option><option>Not sure yet</option></select></label></div>
+        <label>I'm interested in<select id="fSvc" name="service"><option>Social media management</option><option>Strategy &amp; content planning</option><option>Content creation &amp; short-form video</option><option>AI video production</option><option>Systems add-on</option><option>Landing Page add-on</option><option>Not sure yet</option></select></label></div>
       <label>Message<textarea id="fMsg" name="message" placeholder="Goals, platforms, timeline…"></textarea></label>
       <label style="position:absolute;left:-9999px" aria-hidden="true">Website<input id="fHp" name="website" tabindex="-1" autocomplete="off"></label>
       <div><button class="btn" id="fBtn" type="submit">Let's build your brand</button></div>
@@ -482,11 +496,11 @@ const TOOLS=[
 /* WORK: to show a piece, save its file into assets/work/ and set src:'assets/work/your-file.jpg' (or .mp4) */
 const IG='https://www.instagram.com/p/';
 const CLIENTS=[
- {n:'Realty',m:'Real estate content',items:[{k:'c',u:IG+'DexJ-P1mS88/?img_index=1',src:'work-realty-1.jpg'},{k:'c',u:IG+'DdUhemlmdkQ/?img_index=1',src:'work-realty-2.jpg'},{k:'c',u:IG+'DgBXPBVH2zL/?img_index=1',src:'work-realty-3.jpg'}]},
- {n:'Restaurant',m:'Food & hospitality',items:[{k:'i',u:IG+'DcylEIQFsTj/',src:'work-restaurant-1.jpg'},{k:'i',u:IG+'De9LjrdFXl4/',src:'work-restaurant-2.jpg'},{k:'c',u:IG+'DgdDGkdideV/?img_index=2',src:'work-restaurant-3.jpg'}]},
- {n:'Christian Journals',m:'Faith-based brand',items:[{k:'c',u:IG+'DePGwNJkWfu/?img_index=1',src:'work-cj-1.jpg'},{k:'i',u:IG+'DXNB4bclosp/',src:'work-cj-2.jpg'},{k:'c',u:IG+'De1xN7jkWzB/?img_index=1',src:'work-cj-3.jpg'}]},
- {n:'Ascarma',m:'Consulting brand',items:[{k:'v',u:IG+'DfDhQvgDaOB/',src:'work-ascarma-1.jpg'},{k:'v',u:IG+'DgEEVgIR5Rb/',src:'work-ascarma-2.jpg'},{k:'c',u:IG+'DgOWr7NH1VO/?img_index=6',src:'work-ascarma-3.jpg'}]},
- {n:'Xrayai',m:'Website audit tool',items:[{k:'v',u:IG+'Dbm0lVhDbNU/',src:'work-xrayai-1.jpg'},{k:'v',u:IG+'Db2cMzviQfn/',src:'work-xrayai-2.jpg'},{k:'c',u:IG+'DeF6HAdn2ap/?img_index=1',src:'work-xrayai-3.jpg'}]},
+ {n:'Realty',m:'Real estate content',items:[{k:'c',sl:['realty-1',6],u:IG+'DexJ-P1mS88/?img_index=1',src:'work-realty-1.jpg'},{k:'c',sl:['realty-2',6],u:IG+'DdUhemlmdkQ/?img_index=1',src:'work-realty-2.jpg'},{k:'c',sl:['realty-3',6],u:IG+'DgBXPBVH2zL/?img_index=1',src:'work-realty-3.jpg'}]},
+ {n:'Restaurant',m:'Food & hospitality',items:[{k:'i',u:IG+'DcylEIQFsTj/',src:'work-restaurant-1.jpg'},{k:'i',u:IG+'De9LjrdFXl4/',src:'work-restaurant-2.jpg'},{k:'c',sl:['restaurant-3',5],u:IG+'DgdDGkdideV/?img_index=2',src:'work-restaurant-3.jpg'}]},
+ {n:'Christian Journals',m:'Faith-based brand',items:[{k:'c',sl:['cj-1',8],u:IG+'DePGwNJkWfu/?img_index=1',src:'work-cj-1.jpg'},{k:'i',u:IG+'DXNB4bclosp/',src:'work-cj-2.jpg'},{k:'c',sl:['cj-3',7],u:IG+'De1xN7jkWzB/?img_index=1',src:'work-cj-3.jpg'}]},
+ {n:'Ascarma',m:'Consulting brand',items:[{k:'v',u:IG+'DfDhQvgDaOB/',src:'work-ascarma-1.jpg'},{k:'v',u:IG+'DgEEVgIR5Rb/',src:'work-ascarma-2.jpg'},{k:'c',sl:['ascarma-3',6],u:IG+'DgOWr7NH1VO/?img_index=6',src:'work-ascarma-3.jpg'}]},
+ {n:'Xrayai',m:'Website audit tool',items:[{k:'v',u:IG+'Dbm0lVhDbNU/',src:'work-xrayai-1.jpg'},{k:'v',u:IG+'Db2cMzviQfn/',src:'work-xrayai-2.jpg'},{k:'c',sl:['xrayai-3',4],u:IG+'DeF6HAdn2ap/?img_index=1',src:'work-xrayai-3.jpg'}]},
  {n:'Short-form reels',m:'Editing · captions · pacing',v:1,items:[{k:'v',u:IG+'Df2NPOnI4Be/',src:'work-reel-1.jpg'},{k:'v',u:IG+'Deo9PYEjA8-/',src:'work-reel-2.jpg'},{k:'v',u:IG+'DfE-eWqAle4/',src:'work-reel-3.jpg'}]},
  {n:'AI videos',m:'AI-produced video',v:1,items:[{k:'v',u:IG+'DeQre9rCDGT/',src:'work-ai-1.jpg'},{k:'v',u:IG+'DgMWK8Eizw0/',src:'work-ai-2.jpg'},{k:'v',u:IG+'Dfn2pkWDcae/',src:'work-ai-3.jpg'}]}
 ];
@@ -535,10 +549,10 @@ const ini=n=>n.replace(/[^A-Za-z0-9 ]/g,'').split(' ').map(w=>w[0]).join('').sli
 $('skillList').innerHTML=SKILLS.map(([a,b])=>`<li>${esc(a)}<span>${esc(b)}</span></li>`).join('');
 $('tools').innerHTML=TOOLS.map(g=>`<div class="rv"><h4>${esc(g.t)}</h4><p class="why">${esc(g.w)}</p><div class="chips">${g.x.map(x=>`<span><i><img src="logo-${slug(x)}.png" alt="" loading="lazy" onerror="this.remove()">${esc(ini(x))}</i>${esc(x)}</span>`).join('')}</div></div>`).join('');
 const media=(c,it,i)=>{const k=it.k||(c.v?'v':'i');const lbl=`${c.n} · ${k==='v'?'video':k==='c'?'carousel':'post'} ${i+1}`;
-  const inner=it.src?`<img src="${esc(it.src)}" alt="${esc(lbl)}" loading="lazy">`
+  const inner=it.sl?`<div class="car" data-n="${it.sl[1]}"><div class="car-track">${Array.from({length:it.sl[1]},(_,j)=>`<img src="work-${it.sl[0]}-${j+1}.jpg" alt="${esc(lbl)}, slide ${j+1} of ${it.sl[1]}" loading="lazy" draggable="false">`).join('')}</div><button class="car-b prev" type="button" aria-label="Previous slide">‹</button><button class="car-b next" type="button" aria-label="Next slide">›</button><div class="car-dots">${Array.from({length:it.sl[1]},(_,j)=>`<i${j?'':' class="on"'}></i>`).join('')}</div><span class="car-ct">1/${it.sl[1]}</span></div>`:it.src?`<img src="${esc(it.src)}" alt="${esc(lbl)}" loading="lazy">`
    :`<div class="ph"><b>${esc(c.n)}</b><span class="note" style="color:#cdb9a6">${c.v?'Video':'Visual'} coming soon</span></div>`;
   const ov=!it.src?'':k==='v'?`<span class="play" aria-hidden="true">▶</span>`:k==='c'?`<span class="badge" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="7" y="3" width="14" height="14" rx="2"/><path d="M3 7v12a2 2 0 0 0 2 2h12"/></svg></span><span class="hint" aria-hidden="true">View slides</span>`:`<span class="hint" aria-hidden="true">View post</span>`;
-  const open=it.src?`<button class="igopen" type="button" data-ig="${esc(it.u)}" data-k="${k}" aria-label="${k==='v'?'Play':'Open'} ${esc(lbl)} here">${ov}</button>`:'';
+  const open=it.sl?'':it.src?`<button class="igopen" type="button" data-ig="${esc(it.u)}" data-k="${k}" aria-label="${k==='v'?'Play':'Open'} ${esc(lbl)} here">${ov}</button>`:'';
   return `<figure class="shot${c.v?' v':''}"><div class="med">${inner}${open}</div><figcaption><a href="${esc(it.u)}" target="_blank" rel="noopener"><span>View on Instagram</span><span>↗</span></a></figcaption></figure>`};
 $('brands').innerHTML=CLIENTS.map(c=>`<div class="brandset rv"><div><h3>${esc(c.n).replace('Short-form','<span class="nw">Short-form</span>')}</h3><div class="meta">${esc(c.m)} · made by me</div></div><div class="posts">${c.items.map((it,i)=>media(c,it,i)).join('')}</div></div>`).join('');
 /* show every piece at its true shape, never cropped */
@@ -684,6 +698,18 @@ $('form').addEventListener('submit',async e=>{e.preventDefault();
 /* ===== testimonials: show 2, then View more ===== */
 document.addEventListener('click',e=>{const b=e.target.closest('#qmore');if(!b)return;const w=document.getElementById('qwrap');const open=w.classList.toggle('few')===false;
  b.setAttribute('aria-expanded',open);b.textContent=open?'Show fewer':'View more testimonials';if(!open)document.getElementById('kind').scrollIntoView({behavior:'smooth'})});
+
+/* ===== carousel slideshows inside each frame ===== */
+(()=>{const go=(c,i)=>{const n=+c.dataset.n;i=Math.max(0,Math.min(n-1,i));c.dataset.i=i;c.querySelector('.car-track').style.transform=`translateX(${-i*100}%)`;
+  c.querySelectorAll('.car-dots i').forEach((d,j)=>d.classList.toggle('on',j===i));c.querySelector('.car-ct').textContent=(i+1)+'/'+n;
+  c.querySelector('.prev').disabled=i===0;c.querySelector('.next').disabled=i===n-1};
+ const init=()=>document.querySelectorAll('.car').forEach(c=>{if(c.dataset.ok)return;c.dataset.ok=1;go(c,0);
+  let x0=null;c.addEventListener('pointerdown',e=>{if(e.target.closest('.car-b'))return;x0=e.clientX});
+  c.addEventListener('pointerup',e=>{if(x0==null)return;const dx=e.clientX-x0;x0=null;if(Math.abs(dx)>30)go(c,+c.dataset.i+(dx<0?1:-1))});
+  c.addEventListener('pointerleave',()=>x0=null)});
+ document.addEventListener('click',e=>{const b=e.target.closest('.car-b');if(!b)return;const c=b.closest('.car');go(c,+c.dataset.i+(b.classList.contains('next')?1:-1))});
+ document.readyState==='loading'?addEventListener('DOMContentLoaded',init):init();
+})();
 /* ===== Instagram posts open in a lightbox (videos play, carousels swipe) ===== */
 addEventListener('DOMContentLoaded',()=>{const $=id=>document.getElementById(id),m=$('igm'),body=$('igmBody'),go=$('igmGo');let last=null;
  const pid=u=>(u.match(/\/(?:p|reel|tv)\/([^/?#]+)/)||[])[1];
