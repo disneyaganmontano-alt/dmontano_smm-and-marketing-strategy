@@ -336,6 +336,9 @@ a{color:inherit}
 .st b{font:400 clamp(44px,5vw,72px)/1 var(--serif);background:linear-gradient(100deg,#c99a5e,#f3dcb2 50%,#b48c5a);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
 .st span{font:500 12px/1.4 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--cream)}
 .st small{font:400 14px/1.45 var(--sans);color:#b9aca2}
+.shots{margin:0}.shots .car{position:relative;inset:auto;aspect-ratio:960/824;background:#fff;box-shadow:0 30px 60px -30px rgba(0,0,0,.9);border:1px solid rgba(180,140,90,.35)}
+.shots .car-dots{bottom:8px}.shots .car-ct{display:none}.shots .car-dots i{background:rgba(29,23,21,.25);box-shadow:none}
+.shots figcaption{margin-top:14px;font:italic 400 15px/1.4 var(--serif);color:#b9aca2}.shots .shot-lbl{font:500 12px var(--sans);font-style:normal;letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
 .stats figcaption{margin-top:12px;font:italic 400 15px/1.4 var(--serif);color:#b9aca2}
 @media(max-width:820px){.sg{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:460px){.sg{grid-template-columns:1fr}}
 .case h3{font:400 clamp(30px,3vw,42px)/1.1 var(--serif);margin:0 0 6px}
@@ -527,15 +530,14 @@ const CASES=[
    ['Workflow','Messenger → AI reply → Lead scoring → Google Sheets → GoHighLevel → Slack → Booking/reminders → No-show follow-up'],
    ['Tools & platforms','n8n · Facebook Messenger · Google Sheets · GoHighLevel · Slack · Gmail · AI knowledge base'],
    ['Impact','Every inbound lead receives an immediate, on-brand response and a complete CRM record without manual triage.']]},
- {k:'Social media management · Organic growth',t:'Xrayai: thousands of organic views, week after week',
-  media:{type:'stats',cap:'Results from my weekly analytics reports · 15 July – 5 August 2026 · organic only, no paid spend',
-   items:[['28.5K','Facebook views','Over three weeks, peaking near 2,000 views a day'],['13.3K','Unique Facebook viewers','4.7K · 4.6K · 4.0K per week'],
-    ['4,059','Instagram views','1,876 and 2,183 in the two weeks reported'],['4.3K','Instagram accounts reached','Reach up 21.7% in the first week'],
-    ['3,122','Threads views','2,081 in the best week, up 37.4%'],['514','Facebook link clicks','People clicking through to the website']]},
+ {k:'Social media management · Facebook & Instagram growth',t:'Xrayai: from 3.8K to 46.9K monthly Facebook views',
+  media:{type:'shots',cap:'Screenshots from Meta Business Suite Insights · Xrayai · May to July 2026',
+   items:[['work-mbs-fb-may.png','Facebook · May 2026'],['work-mbs-fb-jun.png','Facebook · June 2026'],['work-mbs-fb-jul.png','Facebook · July 2026'],['work-mbs-ig-may.png','Instagram · May 2026'],['work-mbs-ig-jun.png','Instagram · June 2026']]},
   rows:[['The challenge','Grow Xrayai\u2019s presence across Facebook, Instagram, LinkedIn and Threads, and show clearly, week by week, what the content was achieving.'],
    ['What I did','Created and published the content, managed all four platforms, and delivered a weekly analytics report that turned each platform\u2019s numbers into clear takeaways for the following week.'],
-   ['Highlights','Facebook follows up 400% and page visits up 13.8% (week of 15 July) · Instagram profile visits up 140.7% and follows up 133.3% (same week) · Instagram link clicks more than doubled to 93 (week of 22 July) · Threads replies up 81.8%, then more than doubled again to 37 (week of 30 July)'],
-   ['The outcome','Consistent organic reach in the thousands every week, without paid advertising, plus growing engagement, profile visits and followers across every platform.']]}
+   ['Facebook','Views grew from 3.8K in May to 43.4K in June and 46.9K in July · Unique viewers from 2.4K to 15.5K · Link clicks from 54 to 831 a month'],
+   ['Instagram','Views grew from 3.6K in May to 15.4K in June · Reach from 1.7K to 5.5K · Link clicks from 52 to 254 · Follows from 11 to 51'],
+   ['The outcome','Within two months the account went from a few thousand views a month to tens of thousands, with far more people clicking through to the website every day.']]}
 ];
 const QUOTES=[ /* names shortened for client confidentiality */
  {img:'t11',q:'I LOVE! Send to her',n:'Hallie S.',ctx:'S**** & Co · on an Advent season content series'},
@@ -610,7 +612,7 @@ fetch('calendars.json').then(r=>r.json()).then(j=>{BOOKS=j;
   $('books'+ci).addEventListener('click',e=>{const b=e.target.closest('[data-b]');if(b)showBook(+b.dataset.b)});
   showBook(0);
 }).catch(()=>{$('books'+ci).innerHTML='<li><span class="note">The calendars could not load. Please refresh.</span></li>'});
-$('caseList').innerHTML=CASES.map(c=>{const m=c.media;const vis=m.type==='stats'?`<figure class="stats"><div class="sg">${m.items.map(x=>`<div class="st"><b>${esc(x[0])}</b><span>${esc(x[1])}</span><small>${esc(x[2])}</small></div>`).join('')}</div><figcaption>${esc(m.cap)}</figcaption></figure>`:m.type==='ba'?`<div class="ba"><figure><span>Before</span><img src="${esc(m.before)}" alt="${esc(c.t)}, feed before" loading="lazy"></figure><figure><span>After</span><img src="${esc(m.after)}" alt="${esc(c.t)}, feed after" loading="lazy"></figure></div>`:`<figure class="one"><img src="${esc(m.src)}" alt="${esc(m.cap)}" loading="lazy"><figcaption>${esc(m.cap)}</figcaption></figure>`;return `<article class="case rv">${vis}<div><span class="k">${esc(c.k)}</span><h3>${esc(c.t)}</h3><dl>${c.rows.map(r=>`<div><dt>${esc(r[0])}</dt><dd>${esc(r[1])}</dd></div>`).join('')}</dl></div></article>`}).join('');
+$('caseList').innerHTML=CASES.map(c=>{const m=c.media;const vis=m.type==='shots'?`<figure class="shots"><div class="car" data-n="${m.items.length}"><div class="car-track">${m.items.map((x,j)=>`<img src="${esc(x[0])}" alt="${esc(x[1])} Insights screenshot" loading="lazy" draggable="false">`).join('')}</div><button class="car-b prev" type="button" aria-label="Previous screenshot">‹</button><button class="car-b next" type="button" aria-label="Next screenshot">›</button><div class="car-dots">${m.items.map((x,j)=>`<i${j?'':' class="on"'}></i>`).join('')}</div><span class="car-ct">1/${m.items.length}</span></div><figcaption><span class="shot-lbl">${esc(m.items[0][1])}</span> · ${esc(m.cap)}</figcaption></figure>`:m.type==='stats'?`<figure class="stats"><div class="sg">${m.items.map(x=>`<div class="st"><b>${esc(x[0])}</b><span>${esc(x[1])}</span><small>${esc(x[2])}</small></div>`).join('')}</div><figcaption>${esc(m.cap)}</figcaption></figure>`:m.type==='ba'?`<div class="ba"><figure><span>Before</span><img src="${esc(m.before)}" alt="${esc(c.t)}, feed before" loading="lazy"></figure><figure><span>After</span><img src="${esc(m.after)}" alt="${esc(c.t)}, feed after" loading="lazy"></figure></div>`:`<figure class="one"><img src="${esc(m.src)}" alt="${esc(m.cap)}" loading="lazy"><figcaption>${esc(m.cap)}</figcaption></figure>`;return `<article class="case rv">${vis}<div><span class="k">${esc(c.k)}</span><h3>${esc(c.t)}</h3><dl>${c.rows.map(r=>`<div><dt>${esc(r[0])}</dt><dd>${esc(r[1])}</dd></div>`).join('')}</dl></div></article>`}).join('');
 $('quotes').innerHTML=QUOTES.length?`<div class="quotes${QUOTES.length>2?' few':''}" id="qwrap">${QUOTES.map(q=>`<figure class="q"><div class="fr"><img src="kind-${esc(q.img)}.jpg" alt="Screenshot of feedback from ${esc(q.n)}" loading="lazy"></div><blockquote>“${esc(q.q)}”</blockquote><figcaption>${esc(q.n)}${q.ctx?`<span>${esc(q.ctx)}</span>`:''}</figcaption></figure>`).join('')}</div>${QUOTES.length>2?`<button class="btn qmore" id="qmore" type="button" aria-expanded="false" aria-controls="qwrap">View more testimonials</button>`:''}`:`<p class="empty">Client words will live here soon. In the meantime, the work speaks first.</p><a class="btn" href="#work" style="margin-top:28px">Explore my work</a>`;
 $('pkgs').innerHTML=PKGS.map(p=>`<div class="pkg rv${p.feat?' feat':''}"><h3>${esc(p.t)} package</h3><div class="pr">${esc(PRICE)}</div><p class="fit">${esc(p.f)}</p><ul>${p.l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('');
 $('yr').textContent=new Date().getFullYear();
@@ -719,7 +721,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('#qmore');if(!b)r
 /* ===== carousel slideshows inside each frame ===== */
 (()=>{const go=(c,i)=>{const n=+c.dataset.n;i=Math.max(0,Math.min(n-1,i));c.dataset.i=i;c.querySelector('.car-track').style.transform=`translateX(${-i*100}%)`;
   c.querySelectorAll('.car-dots i').forEach((d,j)=>d.classList.toggle('on',j===i));c.querySelector('.car-ct').textContent=(i+1)+'/'+n;
-  c.querySelector('.prev').disabled=i===0;c.querySelector('.next').disabled=i===n-1};
+  c.querySelector('.prev').disabled=i===0;c.querySelector('.next').disabled=i===n-1;const f=c.closest('.shots');if(f){const im=c.querySelectorAll('img')[i];f.querySelector('.shot-lbl').textContent=im.alt.replace(' Insights screenshot','')}};
  const init=()=>document.querySelectorAll('.car').forEach(c=>{if(c.dataset.ok)return;c.dataset.ok=1;go(c,0);
   let x0=null;c.addEventListener('pointerdown',e=>{if(e.target.closest('.car-b'))return;x0=e.clientX});
   c.addEventListener('pointerup',e=>{if(x0==null)return;const dx=e.clientX-x0;x0=null;if(Math.abs(dx)>30)go(c,+c.dataset.i+(dx<0?1:-1))});
