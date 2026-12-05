@@ -219,14 +219,16 @@ a{color:inherit}
 @media(hover:none){.igopen .hint{opacity:1;transform:translate(-50%,0);font-size:10px;padding:6px 12px}}
 .igm{position:fixed;inset:0;z-index:120;display:none;align-items:center;justify-content:center;padding:max(2vh,12px) 12px;background:rgba(10,8,7,.9);backdrop-filter:blur(6px)}
 .igm.on{display:flex}
-.igm-box{position:relative;width:min(500px,100%,max(300px,calc((100svh - 230px)*.8)));max-height:100%;display:flex;flex-direction:column;gap:12px}
-.igm-body{overflow:auto;max-height:calc(100svh - 120px);border-radius:4px;background:#fff;min-height:220px;overscroll-behavior:contain}
+.igm-box{position:relative;width:min(540px,100%);max-height:100%;display:flex;flex-direction:column;gap:12px}
+.igm-body{overflow:hidden;border-radius:6px;background:#fff;min-height:220px}
+.igm-body iframe{border:0;height:600px}
 .igm-body .instagram-media{margin:0!important;min-width:0!important;max-width:100%!important;width:100%!important;border:0!important;border-radius:0!important;box-shadow:none!important}
 .igm-body iframe{display:block;width:100%!important;min-width:0!important}
 .igm-load{display:grid;place-items:center;min-height:220px;color:#6b5d54;font:400 14px var(--sans);letter-spacing:.08em}
 .igm-x{position:absolute;top:-6px;right:-6px;transform:translate(0,-100%);width:44px;height:44px;border-radius:50%;border:1px solid rgba(239,232,223,.4);background:rgba(18,14,13,.7);color:#fff;font-size:22px;cursor:pointer}
 .igm-go{align-self:center;display:inline-flex;gap:10px;align-items:center;padding:12px 22px;background:var(--gold);color:#1a1310;text-decoration:none;font:500 11px var(--sans);letter-spacing:.26em;text-transform:uppercase}
 .igm-go:hover{background:#cfa874}
+.igm-note{margin:0;text-align:center;font:400 12px var(--sans);letter-spacing:.08em;color:#cdb9a6}
 @media(max-width:560px){.igm-x{top:4px;right:4px;transform:none;z-index:2}}
 .posts{align-items:start}
 .wait{position:relative;font:italic 400 17px/1.3 var(--serif);color:#cdb9a6}
@@ -683,16 +685,16 @@ $('form').addEventListener('submit',async e=>{e.preventDefault();
 document.addEventListener('click',e=>{const b=e.target.closest('#qmore');if(!b)return;const w=document.getElementById('qwrap');const open=w.classList.toggle('few')===false;
  b.setAttribute('aria-expanded',open);b.textContent=open?'Show fewer':'View more testimonials';if(!open)document.getElementById('kind').scrollIntoView({behavior:'smooth'})});
 /* ===== Instagram posts open in a lightbox (videos play, carousels swipe) ===== */
-addEventListener('DOMContentLoaded',()=>{const $=id=>document.getElementById(id),m=$('igm'),body=$('igmBody'),go=$('igmGo');let last=null,loaded=null;
- const loadJs=()=>loaded||(loaded=new Promise((res,rej)=>{if(window.instgrm)return res();const s=document.createElement('script');s.async=true;s.src='https://www.instagram.com/embed.js';s.onload=res;s.onerror=rej;document.head.appendChild(s)}));
- const perma=u=>{const id=(u.match(/\/(?:p|reel|tv)\/([^/?#]+)/)||[])[1];return id?'https://www.instagram.com/p/'+id+'/':u};
- function open(u,trigger){last=trigger;const p=perma(u);go.href=u;
-  body.innerHTML='<div class="igm-load">Loading post…</div><blockquote class="instagram-media" data-instgrm-permalink="'+p+'?utm_source=ig_embed" data-instgrm-version="14" style="display:none"><a href="'+p+'">View this post on Instagram</a></blockquote>';
-  m.classList.add('on');document.documentElement.style.overflow='hidden';m.querySelector('.igm-x').focus();
-  loadJs().then(()=>{const bq=body.querySelector('blockquote');if(bq)bq.style.display='';window.instgrm.Embeds.process();
-    const t=setInterval(()=>{if(body.querySelector('iframe')){const l=body.querySelector('.igm-load');l&&l.remove();clearInterval(t)}},150);setTimeout(()=>clearInterval(t),15000)})
-   .catch(()=>{body.innerHTML='<div class="igm-load" style="padding:24px;text-align:center">This post could not load here.<br>Use “View on Instagram” below.</div>'})}
+addEventListener('DOMContentLoaded',()=>{const $=id=>document.getElementById(id),m=$('igm'),body=$('igmBody'),go=$('igmGo');let last=null;
+ const pid=u=>(u.match(/\/(?:p|reel|tv)\/([^/?#]+)/)||[])[1];
+ function size(){const f=body.querySelector('iframe');if(!f)return;
+  const W=Math.floor(Math.min(540,innerWidth-24,(innerHeight-150-128)/1.25));const w=Math.max(280,W);
+  m.querySelector('.igm-box').style.width=w+'px';f.style.height=Math.round(w*1.25+128)+'px'}
+ function open(u,trigger){last=trigger;go.href=u;const id=pid(u);
+  body.innerHTML=id?'<iframe src="https://www.instagram.com/p/'+id+'/embed/" title="Instagram post" allow="autoplay; encrypted-media; fullscreen; picture-in-picture; clipboard-write" allowfullscreen loading="eager" scrolling="no"></iframe>':'<div class="igm-load">This post could not load here.</div>';
+  m.classList.add('on');document.documentElement.style.overflow='hidden';size();m.querySelector('.igm-x').focus()}
  function close(){m.classList.remove('on');body.innerHTML='';document.documentElement.style.overflow='';last&&last.focus&&last.focus()}
+ addEventListener('resize',()=>m.classList.contains('on')&&size());
  document.addEventListener('click',e=>{const b=e.target.closest('.igopen');if(b){e.preventDefault();open(b.dataset.ig,b)}});
  m.addEventListener('click',e=>{if(e.target===m||e.target.closest('.igm-x'))close()});
  addEventListener('keydown',e=>{if(e.key==='Escape'&&m.classList.contains('on'))close()});
@@ -718,6 +720,6 @@ function step(){x.clearRect(0,0,W,H);x.globalCompositeOperation='lighter';
  raf=P.length?requestAnimationFrame(step):0;if(!raf)x.clearRect(0,0,W,H)}
 })();
 </script>
-<div class="igm" id="igm" role="dialog" aria-modal="true" aria-label="Instagram post"><div class="igm-box"><button class="igm-x" type="button" aria-label="Close">×</button><div class="igm-body" id="igmBody"></div><a class="igm-go" id="igmGo" href="#" target="_blank" rel="noopener">View on Instagram <span aria-hidden="true">↗</span></a></div></div>
+<div class="igm" id="igm" role="dialog" aria-modal="true" aria-label="Instagram post"><div class="igm-box"><button class="igm-x" type="button" aria-label="Close">×</button><div class="igm-body" id="igmBody"></div><p class="igm-note">Tap ▶ to play · use the arrows to see every slide</p><a class="igm-go" id="igmGo" href="#" target="_blank" rel="noopener">View on Instagram <span aria-hidden="true">↗</span></a></div></div>
 </body>
 </html>
